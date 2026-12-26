@@ -6,11 +6,12 @@
  */
 
 export class UniverseRouter {
-  constructor({ registry, transitions, audioEngine, onRouteChange }) {
+  constructor({ registry, transitions, audioEngine, onRouteChange, onPreviewRequest }) {
     this.registry = registry;
     this.transitions = transitions;
     this.audioEngine = audioEngine;
     this.onRouteChange = onRouteChange;
+    this.onPreviewRequest = onPreviewRequest;
     this.currentWorldModule = null;
     this.liveRegion = this.#createLiveRegion();
     this.isNavigating = false;
@@ -28,7 +29,7 @@ export class UniverseRouter {
   resolveMetaByPath(pathname) {
     const clean = pathname.replace(/\/+$/, '').replace(/^\/+/, '');
     if (!clean || clean === 'index.html') {
-      return { id: 'home', ...this.registry.universe, title: this.registry.universe.name };
+      return { id: 'home', status: 'live', ...this.registry.universe, title: this.registry.universe.name };
     }
     const found = (this.registry.worlds || []).find((w) => {
       const target = w.url.replace(/^\/+/, '');
@@ -76,6 +77,15 @@ export class UniverseRouter {
       if (el) el.scrollIntoView({ behavior: 'smooth' });
       return;
     }
+
+    // Never send visitors to empty, unbuilt, or broken-in-progress destinations
+    if (targetMeta.status && targetMeta.status !== 'live') {
+      if (typeof this.onPreviewRequest === 'function') {
+        this.onPreviewRequest(targetMeta);
+      }
+      return;
+    }
+
     this.navigate(url.href, { push: true });
   }
 
@@ -84,6 +94,22 @@ export class UniverseRouter {
     const url = new URL(href, window.location.href);
     const meta = this.resolveMetaByPath(url.pathname);
     if (!meta) {
+      window.location.href = url.href;
+      return;
+    }
+
+    if (meta.status && meta.status !== 'live') {
+      if (typeof this.onPreviewRequest === 'function') {
+        this.onPreviewRequest(meta);
+      }
+      return;
+    }
+
+    // Legacy live pages without the Universe Shell yet get a clean veil + full page load
+    // so homepage header/footer chrome is never left stranded.
+    if (meta.legacyPage) {
+      this.isNavigating = true;
+      await this.transitions.enter(meta);
       window.location.href = url.href;
       return;
     }

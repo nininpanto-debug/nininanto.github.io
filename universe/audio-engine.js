@@ -128,12 +128,14 @@ export class UniverseAudioEngine {
     this.ctx = null;
     this.masterGain = null;
     this.ambientBus = null;
+    this.sceneGain = null;
     this.duckGain = null;
     this.narrationBus = null;
     this.activeDeck = null;
     this.currentProfile = { preset: 'cosmos', label: 'Universe Entry', defaultGain: 0.4 };
     this.ambientVolume = clamp01(saved.ambientVolume, 0.7);
     this.narrationVolume = clamp01(saved.narrationVolume, 0.9);
+    this.sceneAttenuation = 1;
     this.muted = saved.muted === true;
     this.unlocked = false;
     this.narrationActive = false;
@@ -160,6 +162,7 @@ export class UniverseAudioEngine {
       playing: this.unlocked && !this.muted && !document.hidden,
       ambientVolume: this.ambientVolume,
       narrationVolume: this.narrationVolume,
+      sceneAttenuation: this.sceneAttenuation,
       narrationActive: this.narrationActive,
       label: this.currentProfile.label || 'Atmosphere',
       preset: this.currentProfile.preset || 'cosmos',
@@ -174,16 +177,19 @@ export class UniverseAudioEngine {
     this.ctx = new AudioCtx();
     this.masterGain = this.ctx.createGain();
     this.ambientBus = this.ctx.createGain();
+    this.sceneGain = this.ctx.createGain();
     this.duckGain = this.ctx.createGain();
     this.narrationBus = this.ctx.createGain();
 
-    this.ambientBus.connect(this.duckGain);
+    this.ambientBus.connect(this.sceneGain);
+    this.sceneGain.connect(this.duckGain);
     this.duckGain.connect(this.masterGain);
     this.narrationBus.connect(this.masterGain);
     this.masterGain.connect(this.ctx.destination);
 
     this.masterGain.gain.value = this.muted ? 0 : 1;
     this.ambientBus.gain.value = this.ambientVolume;
+    this.sceneGain.gain.value = this.sceneAttenuation;
     this.duckGain.gain.value = this.narrationActive ? 0.35 : 1;
     this.narrationBus.gain.value = this.narrationVolume;
     return true;
@@ -244,6 +250,15 @@ export class UniverseAudioEngine {
     this.narrationVolume = clamp01(value, this.narrationVolume);
     this.#persist();
     if (this.narrationBus) this.#fadeGain(this.narrationBus, this.narrationVolume, 0.15);
+    this.#emit();
+  }
+
+  /** Smoothly attenuate ambient sound for reading moments without altering user sliders or localStorage. */
+  setSceneAttenuation(factor = 1, fadeSeconds = 1.2) {
+    this.sceneAttenuation = clamp01(factor, 1);
+    if (this.sceneGain) {
+      this.#fadeGain(this.sceneGain, this.sceneAttenuation, fadeSeconds);
+    }
     this.#emit();
   }
 
