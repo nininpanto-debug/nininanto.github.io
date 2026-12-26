@@ -269,8 +269,22 @@ export function mount(uv) {
       },
       { threshold: 0.12 }
     );
+    const revealVisibleNow = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll('.na-reveal:not(.is-in)').forEach((el) => {
+        if (el.getBoundingClientRect().top <= vh * 1.05) {
+          el.classList.add('is-in');
+          revealObserver.unobserve(el);
+        }
+      });
+    };
     document.querySelectorAll('.na-reveal').forEach((el) => revealObserver.observe(el));
-    cleanupFns.push(() => revealObserver.disconnect());
+    revealVisibleNow();
+    window.addEventListener('pageshow', revealVisibleNow);
+    cleanupFns.push(() => {
+      revealObserver.disconnect();
+      window.removeEventListener('pageshow', revealVisibleNow);
+    });
   } else {
     document.querySelectorAll('.na-reveal').forEach((el) => el.classList.add('is-in'));
   }
@@ -300,7 +314,7 @@ export function mount(uv) {
     const open = originDrawer.hidden;
     originDrawer.hidden = !open;
     originToggle.setAttribute('aria-expanded', String(open));
-    originToggle.textContent = open ? 'Close Note −' : 'Read Draft Origin Note +';
+    originToggle.textContent = open ? 'Close Note −' : 'More About This Space +';
   });
 
   document.querySelectorAll('.na-chapter-btn').forEach((btn) => {
@@ -469,8 +483,16 @@ export function mount(uv) {
   });
 
   let constellationMounted = false;
-  const setView = (mode) => {
+  const VIEW_KEY = 'uv_gateway_view_v1';
+  const setView = (mode, { persist = true } = {}) => {
     const isMap = mode === 'constellation';
+    if (persist) {
+      try {
+        sessionStorage.setItem(VIEW_KEY, isMap ? 'constellation' : 'portals');
+      } catch {
+        // Ignore storage errors
+      }
+    }
     btnViewPortals?.classList.toggle('is-active', !isMap);
     btnViewConstellation?.classList.toggle('is-active', isMap);
     btnViewPortals?.setAttribute('aria-pressed', String(!isMap));
@@ -492,6 +514,14 @@ export function mount(uv) {
       constellationMounted = true;
     }
   };
+
+  try {
+    if (sessionStorage.getItem(VIEW_KEY) === 'constellation') {
+      setView('constellation', { persist: false });
+    }
+  } catch {
+    // Ignore storage errors
+  }
 
   btnViewPortals?.addEventListener('click', () => setView('portals'));
   btnViewConstellation?.addEventListener('click', () => setView('constellation'));

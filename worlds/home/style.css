@@ -460,6 +460,10 @@ body.uv-home-body {
     linear-gradient(180deg, #090807 0%, #0d0b09 42%, #090807 100%);
 }
 
+.na-home section[id] {
+  scroll-margin-top: 76px;
+}
+
 .na-thread {
   width: min(1240px, calc(100% - clamp(32px, 8vw, 96px)));
   margin: 0 auto;

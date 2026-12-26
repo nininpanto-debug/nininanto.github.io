@@ -6,7 +6,7 @@
     "entryTitle": "WELCOME TO THE WORLD OF NININ ANTO",
     "tagline": "ONE PERSON. INFINITE WORLDS. UNLIMITED POSSIBILITIES.",
     "siteUrl": "https://nininanto.site",
-    "homeUrl": "index.html",
+    "homeUrl": "./",
     "description": "An expandable personal digital universe — stories, cinema, reflection, writing, business, creativity, purpose, guidance, AI, art and collaborative filmmaking.",
     "portraits": {
       "primary": "assets/optimized/portraits/about.webp",
@@ -45,19 +45,19 @@
     ],
     "currentlyBuilding": [
       {
-        "label": "Repairing & elevating Life & Mirror",
+        "label": "Refining Life & Mirror",
         "worldId": "life-mirror",
-        "stage": "Stage 3"
+        "stage": "In Progress"
       },
       {
-        "label": "Designing The Grand Library (Writer World)",
+        "label": "Shaping The Grand Library (Writer)",
         "worldId": "writer",
-        "stage": "Stage 4"
+        "stage": "In Development"
       },
       {
-        "label": "Shaping Coffee & Frames creative community",
+        "label": "Building Coffee & Frames community",
         "worldId": "coffee-and-frames",
-        "stage": "Stage 5"
+        "stage": "In Development"
       },
       {
         "label": "Developing short film concept — Thoofan",
@@ -140,7 +140,7 @@
       "id": "acting-direction",
       "title": "Acting & Direction",
       "tagline": "Every character has a story. Every story deserves to be lived.",
-      "previewSummary": "Existing acting and direction showcase featuring character looks, coaching reels and project notes. Further layout refinements and Option B casting protection are queued for Stage 3.",
+      "previewSummary": "Acting and direction showcase presenting existing character looks, project notes and an entry path toward a verified casting request area.",
       "domain": "cinema",
       "moodTags": [
         "cinema",
@@ -186,7 +186,7 @@
       "id": "life-mirror",
       "title": "Life & Mirror",
       "tagline": "See life. Reflect. Grow.",
-      "previewSummary": "An independent sanctuary for honest reflections, life notes and private one-to-one conversations. Styling and script repairs are scheduled for Stage 3 before reopening this portal directly.",
+      "previewSummary": "An independent space for honest reflections, life notes and thoughtful conversations — currently being repaired and refined before reopening.",
       "domain": "reflection",
       "moodTags": [
         "reflect",
@@ -229,7 +229,7 @@
       "id": "writer",
       "title": "Writer",
       "tagline": "Step inside The Grand Library — where pages breathe and stories live.",
-      "previewSummary": "Planned as an original, atmospheric grand library featuring six physical wings — My Books, Stories, Screenplays, Reflections, Ideas & Concepts, and Literary Collection — with interactive page-turning books, a calm reader and independent narration controls.",
+      "previewSummary": "Planned as The Grand Library — an atmospheric home for stories, screenplays, reflections and ideas, including This Is Life (work in development). Planned wings include My Books, Stories, Screenplays, Reflections, Ideas & Concepts, and Literary Collection.",
       "domain": "literary",
       "moodTags": [
         "reflect",
@@ -281,7 +281,7 @@
       "id": "youcando-business",
       "title": "You Can Do Business",
       "tagline": "Strategy, grit and ideas built with intention.",
-      "previewSummary": "Upcoming space dedicated to practical business thinking, venture notes and collaboration inquiries. Real projects and case studies will be added as confirmed.",
+      "previewSummary": "Hospitality consulting, business guidance and practical strategies for entrepreneurs — built around structured thinking and real-world clarity.",
       "domain": "business",
       "moodTags": [
         "build"
@@ -323,7 +323,7 @@
       "id": "elevenstudio-creative",
       "title": "Eleven Studio Creatives",
       "tagline": "Visual craft, bold concepts and creative direction.",
-      "previewSummary": "Upcoming creative studio showcase exploring visual storytelling, design experiments and collaboration briefs. Work samples will be added when ready.",
+      "previewSummary": "An upcoming studio space focused on visual storytelling, design concepts and creative collaboration briefs as work samples are curated.",
       "domain": "creativity",
       "moodTags": [
         "create",
@@ -366,7 +366,7 @@
       "id": "mission333",
       "title": "Mission 333",
       "tagline": "Purpose, resilience and meaningful collective impact.",
-      "previewSummary": "Upcoming purpose-led initiative space. Manifesto, milestones and ways to participate will be shared once confirmed.",
+      "previewSummary": "An upcoming purpose-led initiative space. Verified details, manifesto and ways to follow or participate will be published once confirmed.",
       "domain": "purpose",
       "moodTags": [
         "purpose",
@@ -409,7 +409,7 @@
       "id": "legal-advisor",
       "title": "Legal Advisor",
       "tagline": "Clarity, trust and principled guidance.",
-      "previewSummary": "Upcoming guidance space designed for clarity, structured resources and responsible scope disclaimers. Credentials and practice details will be added only after confirmation.",
+      "previewSummary": "Planned educational platform sharing general legal awareness and plain-language information only. Not legal advice or professional representation.",
       "domain": "law",
       "moodTags": [
         "purpose",
@@ -452,7 +452,7 @@
       "id": "ai-ninin",
       "title": "AI Ninin",
       "tagline": "Curiosity, intelligent systems and future thinking.",
-      "previewSummary": "Upcoming lab for AI explorations, practical workflows and curious experiments. Live prototypes will be added as they are built.",
+      "previewSummary": "An upcoming lab dedicated to practical AI explorations, everyday workflows and curious experiments in intelligent tools and systems.",
       "domain": "purpose",
       "moodTags": [
         "create",
@@ -495,7 +495,7 @@
       "id": "art-studio",
       "title": "Arts & Crafts",
       "tagline": "Texture, imagination and living handmade art.",
-      "previewSummary": "Upcoming sunlit gallery showcasing drawings, handmade crafts and creative process stories as artworks are photographed and curated.",
+      "previewSummary": "A creative space for drawings, handmade crafts, artistic experiments and documenting the creative process.",
       "domain": "creativity",
       "moodTags": [
         "create",
@@ -538,7 +538,7 @@
       "id": "coffee-and-frames",
       "title": "Coffee & Frames",
       "tagline": "Where Talent Meets Opportunity.",
-      "previewSummary": "An upcoming creative community and future production company uniting actors, directors, writers, cinematographers, editors and technicians to collaborate on reels, ads, short films, independent cinema and feature films.",
+      "previewSummary": "An upcoming creative community and future production company connecting actors, directors, writers, cinematographers, editors and technicians across reels, ads, short films, independent cinema and feature films.",
       "domain": "community",
       "moodTags": [
         "cinema",

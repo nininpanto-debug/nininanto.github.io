@@ -97,7 +97,7 @@ export function renderConstellation(container, { registry, onSelectWorld, onEnte
           return `<button type="button" class="na-spine-item" data-node-id="${escapeHtml(w.id)}" style="--node-color:${escapeHtml(color)};">
             <small>${escapeHtml(domainMap.get(w.domain) || w.domain)}</small>
             <strong>${escapeHtml(w.title)}</strong>
-            <span>${escapeHtml(w.tagline || '')}</span>
+            <span>${escapeHtml(w.cardDescription || w.tagline || '')}</span>
           </button>`;
         })
         .join('')}
@@ -147,7 +147,7 @@ export function renderConstellation(container, { registry, onSelectWorld, onEnte
           : 'In Development';
     npDomain.textContent = `${domainMap.get(world.domain) || world.domain} · ${statusLabel}`;
     npTitle.textContent = world.title;
-    npTagline.textContent = world.tagline || '';
+    npTagline.textContent = world.cardDescription || world.tagline || '';
     npOpen.textContent = world.status === 'live' ? 'Enter World →' : 'View Preview →';
     preview.hidden = false;
     if (typeof onSelectWorld === 'function') onSelectWorld(world);

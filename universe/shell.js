@@ -120,8 +120,16 @@ function buildAudioDock(audioEngine, onOpenCompass) {
   sync(audioEngine.getState());
   audioEngine.onChange(sync);
 
+  const closePanel = ({ restoreFocus = false } = {}) => {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    mixerToggle.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) mixerToggle.focus();
+  };
+
   soundToggle.addEventListener('click', () => audioEngine.toggleMute());
-  mixerToggle.addEventListener('click', () => {
+  mixerToggle.addEventListener('click', (event) => {
+    event.stopPropagation();
     const open = panel.hidden;
     panel.hidden = !open;
     mixerToggle.setAttribute('aria-expanded', String(open));
@@ -130,13 +138,43 @@ function buildAudioDock(audioEngine, onOpenCompass) {
   ambSlider.addEventListener('input', (e) => audioEngine.setAmbientVolume(e.target.value / 100));
   narSlider.addEventListener('input', (e) => audioEngine.setNarrationVolume(e.target.value / 100));
   replayBtn.addEventListener('click', () => {
-    panel.hidden = true;
-    mixerToggle.setAttribute('aria-expanded', 'false');
+    closePanel();
     document.dispatchEvent(new CustomEvent('universe:replay-intro'));
   });
-  compassBtn.addEventListener('click', onOpenCompass);
+  compassBtn.addEventListener('click', () => {
+    closePanel();
+    onOpenCompass();
+  });
 
-  document.addEventListener('universe:route', syncReplayVisibility);
+  document.addEventListener('click', (event) => {
+    if (!panel.hidden && !dock.contains(event.target)) {
+      closePanel();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      closePanel({ restoreFocus: true });
+    }
+  });
+  let lastPanelScrollY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (panel.hidden) {
+        lastPanelScrollY = window.scrollY;
+        return;
+      }
+      if (Math.abs(window.scrollY - lastPanelScrollY) > 70) {
+        closePanel();
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('pageshow', () => closePanel());
+  document.addEventListener('universe:route', () => {
+    closePanel();
+    syncReplayVisibility();
+  });
 
   return dock;
 }
@@ -191,8 +229,8 @@ function buildPortalPreviewSheet(registry, audioEngine, inquiryModal) {
     const bg = '#0e0c0a';
     const statusText =
       world.status === 'in-progress'
-        ? `Being Refined${world.targetStage ? ` · ${world.targetStage}` : ''}`
-        : `In Development${world.targetStage ? ` · ${world.targetStage}` : ''}`;
+        ? 'Being Refined'
+        : 'In Development';
 
     const sectionsList =
       Array.isArray(world.librarySections) && world.librarySections.length
@@ -363,7 +401,7 @@ function buildWorldCompass(registry, openPortalPreview) {
       el.innerHTML = `
         <small>${escapeHtml(domainMap.get(world.domain) || world.domain)}</small>
         <strong>${escapeHtml(world.title)}</strong>
-        <span>${escapeHtml(world.tagline)}</span>
+        <span>${escapeHtml(world.cardDescription || world.tagline || '')}</span>
         <em class="uv-status">${escapeHtml(statusLabel)}</em>
       `;
       el.addEventListener('click', (event) => {

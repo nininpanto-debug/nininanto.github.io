@@ -40,4 +40,16 @@ export class PortalTransitions {
     this.veil.classList.remove('is-active');
     await wait(REDUCED_MOTION() ? 80 : 420);
   }
+
+  reset() {
+    const prevTransition = this.veil.style.transition;
+    const prevLabelTransition = this.label.style.transition;
+    this.veil.style.transition = 'none';
+    this.label.style.transition = 'none';
+    this.veil.classList.remove('is-active');
+    this.label.textContent = '';
+    void this.veil.offsetWidth;
+    this.veil.style.transition = prevTransition;
+    this.label.style.transition = prevLabelTransition;
+  }
 }

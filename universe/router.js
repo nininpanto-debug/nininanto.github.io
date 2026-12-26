@@ -5,6 +5,14 @@
  * Falls back cleanly to native navigation on any fetch/parse error.
  */
 
+function normalizePath(pathname) {
+  let clean = (pathname || '').replace(/\/+$/, '');
+  if (!clean || clean === '/index.html' || clean === '/index.htm') return '/';
+  if (clean.endsWith('/index.html')) return clean.slice(0, -11) || '/';
+  if (clean.endsWith('/index.htm')) return clean.slice(0, -10) || '/';
+  return clean.startsWith('/') ? clean : `/${clean}`;
+}
+
 export class UniverseRouter {
   constructor({ registry, transitions, audioEngine, onRouteChange, onPreviewRequest }) {
     this.registry = registry;
@@ -15,6 +23,7 @@ export class UniverseRouter {
     this.currentWorldModule = null;
     this.liveRegion = this.#createLiveRegion();
     this.isNavigating = false;
+    this.currentPath = normalizePath(window.location.pathname);
   }
 
   #createLiveRegion() {
@@ -27,10 +36,11 @@ export class UniverseRouter {
   }
 
   resolveMetaByPath(pathname) {
-    const clean = pathname.replace(/\/+$/, '').replace(/^\/+/, '');
-    if (!clean || clean === 'index.html') {
+    const normalized = normalizePath(pathname);
+    if (normalized === '/') {
       return { id: 'home', status: 'live', ...this.registry.universe, title: this.registry.universe.name };
     }
+    const clean = normalized.replace(/^\/+/, '');
     const found = (this.registry.worlds || []).find((w) => {
       const target = w.url.replace(/^\/+/, '');
       return clean === target || clean.endsWith('/' + target);
@@ -41,7 +51,21 @@ export class UniverseRouter {
   start() {
     document.addEventListener('click', (event) => this.#onLinkClick(event));
     window.addEventListener('popstate', () => {
+      const nextPath = normalizePath(window.location.pathname);
+      // Same-document hash changes (#origin, #worlds, #connect, etc.) must NEVER
+      // fetch or replace #world-viewport — let the browser handle scroll/history natively.
+      if (nextPath === this.currentPath) {
+        this.isNavigating = false;
+        this.transitions.reset();
+        return;
+      }
       this.navigate(window.location.href, { push: false });
+    });
+    window.addEventListener('pageshow', () => {
+      // Clear frozen transition veil & lock when Android Chrome / Safari restores from bfcache.
+      this.isNavigating = false;
+      this.currentPath = normalizePath(window.location.pathname);
+      this.transitions.reset();
     });
   }
 
@@ -71,12 +95,23 @@ export class UniverseRouter {
     const targetMeta = this.resolveMetaByPath(url.pathname);
     if (!targetMeta) return;
 
-    event.preventDefault();
-    if (url.pathname === window.location.pathname && url.hash) {
-      const el = document.querySelector(url.hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    // If link resolves to the document we're already on, keep DOM intact and scroll smoothly.
+    if (normalizePath(url.pathname) === this.currentPath) {
+      if (url.hash) {
+        event.preventDefault();
+        const el = document.querySelector(url.hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        if (url.hash !== window.location.hash) {
+          window.history.pushState(null, '', url.hash);
+        }
+      } else {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
+
+    event.preventDefault();
 
     // Never send visitors to empty, unbuilt, or broken-in-progress destinations
     if (targetMeta.status && targetMeta.status !== 'live') {
@@ -92,6 +127,14 @@ export class UniverseRouter {
   async navigate(href, { push = true } = {}) {
     if (this.isNavigating) return;
     const url = new URL(href, window.location.href);
+    const nextPath = normalizePath(url.pathname);
+
+    // Never tear down the currently mounted document for same-document hash navigation.
+    if (nextPath === this.currentPath && !push) {
+      this.transitions.reset();
+      return;
+    }
+
     const meta = this.resolveMetaByPath(url.pathname);
     if (!meta) {
       window.location.href = url.href;
@@ -105,8 +148,8 @@ export class UniverseRouter {
       return;
     }
 
-    // Legacy live pages without the Universe Shell yet get a clean veil + full page load
-    // so homepage header/footer chrome is never left stranded.
+    // Legacy live pages without the Universe Shell yet get a clean veil + full page load.
+    // On Android Chrome bfcache Back, the pageshow handler immediately resets the veil.
     if (meta.legacyPage) {
       this.isNavigating = true;
       await this.transitions.enter(meta);
@@ -143,6 +186,7 @@ export class UniverseRouter {
       this.#swapStylesheets(doc, url.href);
       document.title = doc.title || meta.title;
       document.documentElement.dataset.world = meta.id;
+      this.currentPath = nextPath;
       currentMain.replaceWith(nextMain.cloneNode(true));
 
       if (push) {
