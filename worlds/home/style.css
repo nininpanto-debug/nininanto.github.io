@@ -50,7 +50,11 @@ body.uv-home-body {
   top: 10px;
   left: 10px;
   z-index: 9999;
-  padding: 10px 14px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
   background: var(--gold-bright);
   color: #111;
   font: 600 12px var(--sans);
@@ -84,6 +88,12 @@ body.uv-home-body {
   pointer-events: none;
 }
 
+.na-aperture.is-instant,
+.na-aperture.is-instant * {
+  transition: none !important;
+  animation: none !important;
+}
+
 .na-aperture.is-leaving .na-ring-outer {
   transform: scale(2.8);
   opacity: 0;
@@ -114,12 +124,13 @@ body.uv-home-body {
   border: 1px solid rgba(214, 180, 106, 0.28);
   color: var(--muted);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 10px 16px;
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -343,8 +354,10 @@ body.uv-home-body {
 .na-brand {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   text-decoration: none;
+  min-width: 44px;
   min-height: 44px;
 }
 
@@ -365,7 +378,7 @@ body.uv-home-body {
 .na-nav {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2.6vw, 30px);
+  gap: clamp(8px, 2.2vw, 28px);
 }
 
 .na-nav a,
@@ -378,10 +391,12 @@ body.uv-home-body {
   font: 500 12px/1 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 10px 4px;
-  min-height: 40px;
+  padding: 10px 6px;
+  min-width: 44px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -398,7 +413,7 @@ body.uv-home-body {
   color: var(--gold-bright);
   border: 1px solid rgba(214, 180, 106, 0.38);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 10px 14px;
 }
 
 /* ---------- Whisper Scroll Progress Rail (Desktop) ---------- */
@@ -930,11 +945,11 @@ body.uv-home-body {
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 10px 16px;
-  min-height: 40px;
+  padding: 12px 16px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .na-view-toggle button.is-active {
@@ -963,8 +978,12 @@ body.uv-home-body {
   border: 1px solid rgba(244, 238, 227, 0.15);
   color: var(--muted);
   border-radius: 999px;
-  padding: 7px 13px;
-  min-height: 36px;
+  padding: 10px 14px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font: 500 11px/1 var(--sans);
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
@@ -986,9 +1005,12 @@ body.uv-home-body {
   color: var(--soft);
   font: 400 11px/1 var(--mono);
   letter-spacing: 0.1em;
-  padding: 8px 4px;
+  padding: 10px 8px;
   cursor: pointer;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: rgba(143, 135, 123, 0.4);
@@ -1073,9 +1095,10 @@ body.uv-home-body {
 .na-card-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0a0908;
+  border-bottom: 1px solid rgba(244, 238, 227, 0.06);
 }
 
 .na-card-media picture,
@@ -1083,14 +1106,14 @@ body.uv-home-body {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .na-portal-card:hover .na-card-media img,
 .na-portal-card:focus-visible .na-card-media img {
-  transform: scale(1.035);
+  transform: scale(1.02);
 }
 
 /* Provisional original Coffee & Frames cinematic card artwork */
@@ -1150,19 +1173,23 @@ body.uv-home-body {
   color: #d6c5ad;
 }
 
+.na-card-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .na-card-status {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(9, 8, 7, 0.8);
-  border: 1px solid color-mix(in srgb, var(--world-accent, var(--gold)) 55%, transparent);
-  backdrop-filter: blur(8px);
-  color: #f6efe2;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid color-mix(in srgb, var(--world-accent, var(--gold)) 45%, transparent);
+  color: #efe7d8;
   font: 500 9px/1 var(--mono);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .na-card-body {
@@ -1452,7 +1479,7 @@ body.uv-home-body {
 }
 
 .na-footer {
-  padding: 28px 0 92px;
+  padding: 28px 0 112px;
   border-top: 1px solid var(--line-soft);
   text-align: center;
   display: grid;
@@ -1472,7 +1499,7 @@ body.uv-home-body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 22px;
+  gap: 6px 14px;
 }
 
 .na-footer-links a,
@@ -1483,8 +1510,12 @@ body.uv-home-body {
   color: var(--muted);
   text-decoration: none;
   font: 400 12px/1 var(--sans);
-  padding: 8px 4px;
-  min-height: 36px;
+  padding: 10px 10px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -1527,16 +1558,46 @@ body.uv-home-body {
 
 @media (max-width: 679px) {
   .na-header {
-    padding: 0 16px;
+    padding: 0 12px;
   }
   .na-brand span {
     display: none;
   }
   .na-nav {
-    gap: 10px;
+    gap: 2px;
   }
-  .na-nav a {
+  .na-nav a,
+  .na-nav button {
     font-size: 11px;
+    padding: 10px 6px;
+  }
+  .na-nav .na-nav-atlas {
+    padding: 10px 11px;
+  }
+  .na-opening {
+    padding-top: 80px;
+    padding-bottom: 104px;
+    gap: 20px;
+  }
+  .na-portrait-frame {
+    width: min(100%, 236px);
+    padding: 10px;
+  }
+  .na-portrait-caption {
+    margin-top: 8px;
+    font-size: 9px;
+  }
+  .na-opening-copy .na-eyebrow {
+    margin-bottom: 10px;
+  }
+  .na-opening-copy h1 {
+    font-size: clamp(36px, 10.5vw, 46px);
+    margin-bottom: 12px;
+  }
+  .na-lede {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
   }
   .na-constellation-canvas {
     display: none;
@@ -1547,6 +1608,7 @@ body.uv-home-body {
   .na-opening-actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
   .na-closing-actions {
     flex-direction: column;

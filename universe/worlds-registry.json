@@ -29,6 +29,8 @@
       { "native": "മലയാളം", "label": "Malayalam" },
       { "native": "English", "label": "English" }
     ],
+    "verifiedRoles": ["Actor", "Director"],
+    "verifiedIdentities": ["Writer", "Entrepreneur"],
     "currentlyBuilding": [
       { "label": "Repairing & elevating Life & Mirror", "worldId": "life-mirror", "stage": "Stage 3" },
       { "label": "Designing The Grand Library (Writer World)", "worldId": "writer", "stage": "Stage 4" },
@@ -39,9 +41,7 @@
   "contact": {
     "publicWhatsApp": "+916238751326",
     "publicEmail": "nininpanto@gmail.com",
-    "lifeMirrorEmail": "lifenmirror@gmail.com",
-    "instagramActing": "https://www.instagram.com/actor_ninin/",
-    "instagramLifeMirror": "https://www.instagram.com/life_and_mirror/"
+    "instagramActing": "https://www.instagram.com/actor_ninin/"
   },
   "castingPortal": {
     "mode": "request",

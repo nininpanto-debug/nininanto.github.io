@@ -21,6 +21,25 @@ function escapeHtml(value) {
   });
 }
 
+function trapDialogFocus(container, event) {
+  if (event.key !== 'Tab' || !container) return;
+  const focusable = Array.from(
+    container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => !el.hidden && el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 async function loadRegistry() {
   const url = new URL('universe/worlds-registry.json', rootBase()).href;
   const res = await fetch(url, { cache: 'no-cache' });
@@ -152,7 +171,12 @@ function buildPortalPreviewSheet(registry, audioEngine, inquiryModal) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !backdrop.hidden) close();
+    if (backdrop.hidden) return;
+    if (event.key === 'Escape') {
+      close();
+      return;
+    }
+    trapDialogFocus(backdrop, event);
   });
 
   document.body.appendChild(backdrop);
@@ -376,7 +400,12 @@ function buildWorldCompass(registry, openPortalPreview) {
   closeBtn.addEventListener('click', close);
   searchEl.addEventListener('input', renderGrid);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !overlay.hidden) close();
+    if (overlay.hidden) return;
+    if (e.key === 'Escape') {
+      close();
+      return;
+    }
+    trapDialogFocus(overlay, e);
   });
 
   return { open, close, overlay };

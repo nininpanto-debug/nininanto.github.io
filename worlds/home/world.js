@@ -137,19 +137,26 @@ export function mount(uv) {
     }
   };
 
-  const finishIntro = ({ settleAudio = true } = {}) => {
+  const finishIntro = ({ settleAudio = true, instant = false } = {}) => {
     clearTimers();
     markSeen();
-    aperture?.classList.add('is-leaving');
     document.body.style.overflow = '';
     if (settleAudio && audioEngine) {
-      audioEngine.setSceneAttenuation(0.65, 1.4);
+      audioEngine.setSceneAttenuation(0.65, instant ? 0.35 : 1.4);
     }
+    if (instant || REDUCED_MOTION()) {
+      stopDust();
+      aperture?.classList.add('is-instant', 'is-hidden');
+      aperture?.classList.remove('is-leaving');
+      return;
+    }
+    aperture?.classList.remove('is-instant');
+    aperture?.classList.add('is-leaving');
     const t = window.setTimeout(() => {
       aperture?.classList.add('is-hidden');
       aperture?.classList.remove('is-leaving');
       stopDust();
-    }, REDUCED_MOTION() ? 60 : 880);
+    }, 880);
     seqTimers.push(t);
   };
 
@@ -164,7 +171,7 @@ export function mount(uv) {
 
     if (REDUCED_MOTION()) {
       seqCopy.classList.add('step-whisper', 'step-name', 'step-tagline');
-      seqTimers.push(window.setTimeout(() => finishIntro({ settleAudio: true }), 700));
+      seqTimers.push(window.setTimeout(() => finishIntro({ settleAudio: true, instant: true }), 700));
       return;
     }
 
@@ -178,7 +185,7 @@ export function mount(uv) {
     clearTimers();
     if (!aperture) return;
     document.body.style.overflow = 'hidden';
-    aperture.classList.remove('is-hidden', 'is-leaving');
+    aperture.classList.remove('is-instant', 'is-hidden', 'is-leaving');
     gateUi.hidden = false;
     seqCopy.hidden = true;
     seqCopy.classList.remove('step-whisper', 'step-name', 'step-tagline');
@@ -195,7 +202,7 @@ export function mount(uv) {
   }
 
   if (alreadySeen || window.location.hash) {
-    aperture?.classList.add('is-hidden');
+    aperture?.classList.add('is-instant', 'is-hidden');
     audioEngine?.setSceneAttenuation(0.65, 0.4);
   } else {
     openAperture();
@@ -203,7 +210,7 @@ export function mount(uv) {
 
   btnSound?.addEventListener('click', () => startSequence({ withSound: true }));
   btnSilent?.addEventListener('click', () => startSequence({ withSound: false }));
-  btnSkip?.addEventListener('click', () => finishIntro({ settleAudio: true }));
+  btnSkip?.addEventListener('click', () => finishIntro({ settleAudio: true, instant: true }));
 
   const onReplay = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -422,11 +429,13 @@ export function mount(uv) {
       el.innerHTML = `
         <div class="na-card-media">
           ${mediaHtml}
-          <span class="na-card-status">${escapeHtml(statusText)}</span>
         </div>
         <div class="na-card-body">
           <div class="na-card-meta">
-            <small>${escapeHtml(domainMap.get(world.domain) || world.domain)}</small>
+            <div class="na-card-meta-left">
+              <small>${escapeHtml(domainMap.get(world.domain) || world.domain)}</small>
+              <span class="na-card-status">${escapeHtml(statusText)}</span>
+            </div>
             <span class="na-card-arrow" aria-hidden="true">${isLive ? '↗' : '◌'}</span>
           </div>
           <h3>${escapeHtml(world.title)}</h3>
