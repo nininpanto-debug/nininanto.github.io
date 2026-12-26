@@ -1,0 +1,192 @@
+/**
+ * Progressive-Enhancement Universe Router
+ * Keeps persistent Audio Dock, Audio Engine & World Compass mounted across
+ * real standalone SEO-friendly HTML world pages.
+ * Falls back cleanly to native navigation on any fetch/parse error.
+ */
+
+export class UniverseRouter {
+  constructor({ registry, transitions, audioEngine, onRouteChange }) {
+    this.registry = registry;
+    this.transitions = transitions;
+    this.audioEngine = audioEngine;
+    this.onRouteChange = onRouteChange;
+    this.currentWorldModule = null;
+    this.liveRegion = this.#createLiveRegion();
+    this.isNavigating = false;
+  }
+
+  #createLiveRegion() {
+    const region = document.createElement('div');
+    region.className = 'uv-sr-only';
+    region.setAttribute('aria-live', 'polite');
+    region.setAttribute('aria-atomic', 'true');
+    document.body.appendChild(region);
+    return region;
+  }
+
+  resolveMetaByPath(pathname) {
+    const clean = pathname.replace(/\/+$/, '').replace(/^\/+/, '');
+    if (!clean || clean === 'index.html') {
+      return { id: 'home', ...this.registry.universe, title: this.registry.universe.name };
+    }
+    const found = (this.registry.worlds || []).find((w) => {
+      const target = w.url.replace(/^\/+/, '');
+      return clean === target || clean.endsWith('/' + target);
+    });
+    return found || null;
+  }
+
+  start() {
+    document.addEventListener('click', (event) => this.#onLinkClick(event));
+    window.addEventListener('popstate', () => {
+      this.navigate(window.location.href, { push: false });
+    });
+  }
+
+  #onLinkClick(event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const anchor = event.target.closest('a[href]');
+    if (!anchor) return;
+    if (anchor.hasAttribute('download') || anchor.getAttribute('target') === '_blank') return;
+    if (anchor.dataset.noRouter === 'true') return;
+
+    const rawHref = anchor.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(rawHref)) {
+      return;
+    }
+
+    let url;
+    try {
+      url = new URL(anchor.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+
+    // Only intercept pages known to the universe registry
+    const targetMeta = this.resolveMetaByPath(url.pathname);
+    if (!targetMeta) return;
+
+    event.preventDefault();
+    if (url.pathname === window.location.pathname && url.hash) {
+      const el = document.querySelector(url.hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    this.navigate(url.href, { push: true });
+  }
+
+  async navigate(href, { push = true } = {}) {
+    if (this.isNavigating) return;
+    const url = new URL(href, window.location.href);
+    const meta = this.resolveMetaByPath(url.pathname);
+    if (!meta) {
+      window.location.href = url.href;
+      return;
+    }
+
+    this.isNavigating = true;
+    try {
+      await this.transitions.enter(meta);
+      const res = await fetch(url.href, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+
+      // Cleanly unmount previous world module before DOM swap
+      if (this.currentWorldModule && typeof this.currentWorldModule.unmount === 'function') {
+        try {
+          this.currentWorldModule.unmount();
+        } catch {
+          // Non-fatal cleanup error
+        }
+        this.currentWorldModule = null;
+      }
+
+      const nextMain = doc.querySelector('#world-viewport') || doc.querySelector('main');
+      const currentMain = document.querySelector('#world-viewport') || document.querySelector('main');
+      if (!nextMain || !currentMain) {
+        window.location.href = url.href;
+        return;
+      }
+
+      // Swap scoped stylesheets safely
+      this.#swapStylesheets(doc, url.href);
+      document.title = doc.title || meta.title;
+      document.documentElement.dataset.world = meta.id;
+      currentMain.replaceWith(nextMain.cloneNode(true));
+
+      if (push) {
+        window.history.pushState({ worldId: meta.id }, '', url.href);
+      }
+
+      if (url.hash) {
+        const target = document.querySelector(url.hash);
+        if (target) target.scrollIntoView();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // Crossfade persistent audio smoothly into destination world's soundscape
+      if (this.audioEngine && meta.audio) {
+        this.audioEngine.crossfadeTo(meta.audio, 1.2);
+      }
+
+      // Dynamically mount destination world JS module if registered
+      if (meta.module) {
+        try {
+          const modUrl = new URL(meta.module, this.#baseRootUrl()).href;
+          const mod = await import(modUrl);
+          if (mod && typeof mod.mount === 'function') {
+            this.currentWorldModule = mod;
+            await mod.mount({ meta, audioEngine: this.audioEngine, registry: this.registry });
+          }
+        } catch {
+          // Module optional during early stages
+        }
+      }
+
+      // Accessibility: announce route change and move focus
+      const focusTarget = document.querySelector('main h1') || document.querySelector('main');
+      if (focusTarget) {
+        focusTarget.setAttribute('tabindex', '-1');
+        focusTarget.focus({ preventScroll: true });
+      }
+      this.liveRegion.textContent = `Entered ${meta.title || 'world'}.`;
+
+      if (typeof this.onRouteChange === 'function') {
+        this.onRouteChange(meta);
+      }
+    } catch {
+      window.location.href = url.href;
+    } finally {
+      await this.transitions.exit();
+      this.isNavigating = false;
+    }
+  }
+
+  #swapStylesheets(nextDoc, nextUrl) {
+    document
+      .querySelectorAll('link[data-universe-style="true"]')
+      .forEach((el) => el.remove());
+
+    nextDoc.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.includes('universe/shell.css')) return;
+      const resolved = new URL(href, nextUrl).href;
+      const cloned = document.createElement('link');
+      cloned.rel = 'stylesheet';
+      cloned.href = resolved;
+      cloned.dataset.universeStyle = 'true';
+      document.head.appendChild(cloned);
+    });
+  }
+
+  #baseRootUrl() {
+    const scriptUrl = new URL(import.meta.url);
+    return new URL('../', scriptUrl).href;
+  }
+}

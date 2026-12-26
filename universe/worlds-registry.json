@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "universe": {
+    "name": "The World of Ninin Anto",
+    "entryTitle": "WELCOME TO THE WORLD OF NININ ANTO",
+    "tagline": "ONE PERSON. INFINITE WORLDS. UNLIMITED POSSIBILITIES.",
+    "siteUrl": "https://nininanto.site",
+    "homeUrl": "index.html",
+    "description": "An expandable personal digital universe of stories, cinema, reflection, writing, business, creativity, purpose, guidance, AI, art and community.",
+    "portraits": {
+      "primary": "assets/optimized/portraits/about.webp",
+      "primaryFallback": "assets/images/about.jpg",
+      "secondary": "assets/optimized/portraits/hero.webp",
+      "secondaryFallback": "assets/images/hero.jpg"
+    },
+    "logo": {
+      "gold": "assets/optimized/logo/logo-gold.webp",
+      "goldFallback": "assets/logo/logo-gold.png"
+    },
+    "audio": {
+      "preset": "cosmos",
+      "label": "Universe Entry",
+      "defaultGain": 0.42,
+      "trackUrl": null
+    },
+    "transition": "fade"
+  },
+  "contact": {
+    "publicWhatsApp": "+916238751326",
+    "publicEmail": "nininpanto@gmail.com",
+    "lifeMirrorEmail": "lifenmirror@gmail.com",
+    "instagramActing": "https://www.instagram.com/actor_ninin/",
+    "instagramLifeMirror": "https://www.instagram.com/life_and_mirror/"
+  },
+  "castingPortal": {
+    "mode": "request",
+    "publicIntroUrl": "pages/casting-profile.html",
+    "externalProtectedUrl": null,
+    "provider": "option-b-verified-request",
+    "futureUpgrade": "cloudflare-access",
+    "note": "Do not store sensitive personal data or private PDFs on public GitHub Pages."
+  },
+  "domains": [
+    { "id": "cinema", "label": "Cinema & Stage" },
+    { "id": "reflection", "label": "Reflection & Mind" },
+    { "id": "literary", "label": "Writing & Books" },
+    { "id": "ventures", "label": "Business & Law" },
+    { "id": "creativity", "label": "Studio & Art" },
+    { "id": "purpose", "label": "Purpose & Future" },
+    { "id": "community", "label": "Community & Film" }
+  ],
+  "worlds": [
+    {
+      "id": "acting-direction",
+      "title": "Acting & Direction",
+      "tagline": "Every character has a story. Every story deserves to be lived.",
+      "domain": "cinema",
+      "url": "pages/acting-direction.html",
+      "module": null,
+      "style": "css/acting-direction.css",
+      "status": "live",
+      "transition": "curtain",
+      "palette": {
+        "bg": "#080808",
+        "accent": "#c8a45d",
+        "secondary": "#7d2929",
+        "text": "#f4f0e8"
+      },
+      "typography": { "display": "Cinzel", "body": "Poppins" },
+      "artwork": "assets/optimized/worlds/02-acting-direction.webp",
+      "artworkFallback": "assets/images/worlds/02-acting-direction.png",
+      "artworkRatio": "3/2",
+      "audio": {
+        "preset": "cinema",
+        "label": "Theater Atmosphere",
+        "defaultGain": 0.44,
+        "trackUrl": null,
+        "supportsNarration": false
+      },
+      "features": { "castingEntry": true }
+    },
+    {
+      "id": "life-mirror",
+      "title": "Life & Mirror",
+      "tagline": "See life. Reflect. Grow.",
+      "domain": "reflection",
+      "url": "pages/life-mirror.html",
+      "module": null,
+      "style": "css/life-mirror.css",
+      "status": "in-progress",
+      "transition": "ripple",
+      "palette": {
+        "bg": "#111015",
+        "accent": "#d8b494",
+        "secondary": "#6c6478",
+        "text": "#f2ece6"
+      },
+      "typography": { "display": "Cormorant Garamond", "body": "Inter" },
+      "artwork": "assets/optimized/worlds/01-life-and-mirror.webp",
+      "artworkFallback": "assets/images/worlds/01-life-and-mirror.png",
+      "artworkRatio": "3/2",
+      "audio": {
+        "preset": "reflection",
+        "label": "Night Rain & Felt Tone",
+        "defaultGain": 0.4,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "writer",
+      "title": "Writer",
+      "tagline": "Step inside The Grand Library — where pages breathe and stories live.",
+      "domain": "literary",
+      "url": "pages/writer.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "ink",
+      "experience": "grand-library",
+      "palette": {
+        "bg": "#1c1510",
+        "accent": "#d5ab66",
+        "secondary": "#7d3528",
+        "text": "#f4ead9"
+      },
+      "typography": { "display": "Newsreader", "body": "EB Garamond" },
+      "artwork": "assets/optimized/worlds/03-writer.webp",
+      "artworkFallback": "assets/images/worlds/03-writer.png",
+      "artworkRatio": "3/2",
+      "audio": {
+        "preset": "library",
+        "label": "Grand Library Hearth",
+        "defaultGain": 0.42,
+        "trackUrl": null,
+        "supportsNarration": true
+      },
+      "librarySections": [
+        "My Books",
+        "Stories",
+        "Screenplays",
+        "Reflections",
+        "Ideas & Concepts",
+        "Literary Collection"
+      ]
+    },
+    {
+      "id": "youcando-business",
+      "title": "You Can Do Business",
+      "tagline": "Strategy, grit, hospitality and ideas built to last.",
+      "domain": "ventures",
+      "url": "pages/youcando-business.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "shutter",
+      "palette": {
+        "bg": "#131416",
+        "accent": "#c87d4b",
+        "secondary": "#38414a",
+        "text": "#f3efe8"
+      },
+      "typography": { "display": "Space Grotesk", "body": "DM Sans" },
+      "artwork": "assets/optimized/worlds/04-youcando-business.webp",
+      "artworkFallback": "assets/images/worlds/04-youcando-business.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "momentum",
+        "label": "Studio Pulse",
+        "defaultGain": 0.36,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "elevenstudio-creative",
+      "title": "Eleven Studio Creatives",
+      "tagline": "Visual craft, bold concepts and creative direction.",
+      "domain": "creativity",
+      "url": "pages/elevenstudio-creative.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "split",
+      "palette": {
+        "bg": "#0b0b0f",
+        "accent": "#ff6b57",
+        "secondary": "#4f7cff",
+        "text": "#f6f5f2"
+      },
+      "typography": { "display": "Space Grotesk", "body": "Inter" },
+      "artwork": "assets/optimized/worlds/05-eleven-studio-creatives.webp",
+      "artworkFallback": "assets/images/worlds/05-eleven-studio-creatives.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "studio",
+        "label": "Creative Lab Texture",
+        "defaultGain": 0.36,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "mission333",
+      "title": "Mission 333",
+      "tagline": "Purpose, resilience and meaningful collective impact.",
+      "domain": "purpose",
+      "url": "pages/mission333.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "horizon",
+      "palette": {
+        "bg": "#0f1526",
+        "accent": "#e09f5a",
+        "secondary": "#c96f53",
+        "text": "#f5f2eb"
+      },
+      "typography": { "display": "Fraunces", "body": "Plus Jakarta Sans" },
+      "artwork": "assets/optimized/worlds/06-mission333.webp",
+      "artworkFallback": "assets/images/worlds/06-mission333.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "horizon",
+        "label": "Dawn Horizon Pad",
+        "defaultGain": 0.42,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "legal-advisor",
+      "title": "Legal Advisor",
+      "tagline": "Clarity, trust and principled guidance.",
+      "domain": "ventures",
+      "url": "pages/legal-advisor.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "calm",
+      "palette": {
+        "bg": "#101824",
+        "accent": "#c4aa74",
+        "secondary": "#e8e3d9",
+        "text": "#f4f1ea"
+      },
+      "typography": { "display": "EB Garamond", "body": "Inter" },
+      "artwork": "assets/optimized/worlds/07-legal-advisor.webp",
+      "artworkFallback": "assets/images/worlds/07-legal-advisor.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "chamber",
+        "label": "Quiet Chamber Tone",
+        "defaultGain": 0.25,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "ai-ninin",
+      "title": "AI Ninin",
+      "tagline": "Curiosity, intelligent systems and future thinking.",
+      "domain": "purpose",
+      "url": "pages/ai-ninin.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "grid",
+      "palette": {
+        "bg": "#05080d",
+        "accent": "#58d6e8",
+        "secondary": "#8b72ff",
+        "text": "#eaf4f8"
+      },
+      "typography": { "display": "Space Grotesk", "body": "JetBrains Mono" },
+      "artwork": "assets/optimized/worlds/08-ai-ninin.webp",
+      "artworkFallback": "assets/images/worlds/08-ai-ninin.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "neural",
+        "label": "Neural Drift",
+        "defaultGain": 0.34,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "art-studio",
+      "title": "Arts & Crafts",
+      "tagline": "Texture, imagination and living handmade art.",
+      "domain": "creativity",
+      "url": "pages/art-studio.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "brush",
+      "palette": {
+        "bg": "#f3ede2",
+        "accent": "#b85c38",
+        "secondary": "#355c7d",
+        "text": "#231f1b"
+      },
+      "typography": { "display": "DM Serif Display", "body": "Work Sans" },
+      "artwork": "assets/optimized/worlds/09-arts-and-crafts.webp",
+      "artworkFallback": "assets/images/worlds/09-arts-and-crafts.png",
+      "artworkRatio": "16/9",
+      "audio": {
+        "preset": "gallery",
+        "label": "Sunlit Studio",
+        "defaultGain": 0.35,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    },
+    {
+      "id": "coffee-and-frames",
+      "title": "Coffee & Frames",
+      "tagline": "Where Talent Meets Opportunity.",
+      "domain": "community",
+      "url": "pages/coffee-and-frames.html",
+      "module": null,
+      "style": null,
+      "status": "upcoming",
+      "transition": "clapper",
+      "palette": {
+        "bg": "#16110e",
+        "accent": "#d47a3a",
+        "secondary": "#4f8380",
+        "text": "#efe5d4"
+      },
+      "typography": { "display": "Barlow Condensed", "body": "DM Sans" },
+      "artwork": null,
+      "artworkFallback": null,
+      "artworkRatio": "16/9",
+      "provisionalIdentity": {
+        "theme": "roasted-espresso-cinema",
+        "motifs": ["coffee", "35mm-film-frames", "creative-collaboration", "clapper-slate"]
+      },
+      "requiresPlaceholderDisclosure": true,
+      "audio": {
+        "preset": "cafe-frames",
+        "label": "Espresso & Indie Film Set",
+        "defaultGain": 0.4,
+        "trackUrl": null,
+        "supportsNarration": false
+      }
+    }
+  ]
+}
