@@ -187,51 +187,44 @@ function buildPortalPreviewSheet(registry, audioEngine, inquiryModal) {
     previousAudio = { ...audioEngine.currentProfile };
     previewingId = null;
 
-    const accent = (world.palette && world.palette.accent) || '#d6b46a';
-    const bg = (world.palette && world.palette.bg) || '#100f0d';
+    const accent = '#d6b46a';
+    const bg = '#0e0c0a';
     const statusText =
       world.status === 'in-progress'
         ? `Being Refined${world.targetStage ? ` · ${world.targetStage}` : ''}`
         : `In Development${world.targetStage ? ` · ${world.targetStage}` : ''}`;
 
-    const mediaHtml = world.artwork
-      ? `<picture>
-           <source srcset="${escapeHtml(new URL(world.artwork, rootBase()).href)}" type="image/webp">
-           <img src="${escapeHtml(new URL(world.artworkFallback || world.artwork, rootBase()).href)}" alt="${escapeHtml(world.title)} artwork">
-         </picture>`
-      : `<div class="uv-portal-provisional" role="img" aria-label="Provisional visual identity for ${escapeHtml(world.title)}">
-           <div class="uv-portal-provisional-inner">
-             <small>Provisional Visual · Scene 01 / Take 01</small>
-             <strong>${escapeHtml(world.title)}</strong>
-             <span>${escapeHtml(world.tagline || '')}</span>
-           </div>
-         </div>`;
-
-    const wingsHtml =
+    const sectionsList =
       Array.isArray(world.librarySections) && world.librarySections.length
-        ? `<div class="uv-portal-wings" aria-label="Planned library sections">${world.librarySections
-            .map((s) => `<span>${escapeHtml(s)}</span>`)
-            .join('')}</div>`
-        : '';
+        ? world.librarySections
+        : Array.isArray(world.topics)
+          ? world.topics
+          : [];
+    const wingsHtml = sectionsList.length
+      ? `<div class="uv-portal-wings" aria-label="${Array.isArray(world.librarySections) && world.librarySections.length ? 'Planned library sections' : 'Topics'}">${sectionsList
+          .map((s) => `<span>${escapeHtml(s)}</span>`)
+          .join('')}</div>`
+      : '';
 
     backdrop.innerHTML = `
-      <div class="uv-portal-sheet" style="--uv-sheet-accent:${escapeHtml(accent)};--uv-sheet-bg:${escapeHtml(bg)};">
-        <div class="uv-portal-media">${mediaHtml}</div>
-        <div class="uv-portal-body">
+      <div class="uv-portal-sheet" style="--uv-sheet-accent:${escapeHtml(accent)};--uv-sheet-bg:${escapeHtml(bg)};border-color:rgba(214,180,106,0.48);border-radius:12px;background:linear-gradient(165deg,#15120e 0%,#0b0908 100%);position:relative;">
+        <div aria-hidden="true" style="position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(241,215,155,0.6),transparent);"></div>
+        <div class="uv-portal-body" style="padding:26px 26px 26px;gap:15px;">
           <div class="uv-portal-top">
             <div>
               <div class="uv-portal-meta">
                 <span class="uv-portal-pill">${escapeHtml(domainMap.get(world.domain) || world.domain)}</span>
                 <span class="uv-portal-pill">${escapeHtml(statusText)}</span>
               </div>
-              <h3 id="uv-portal-title">${escapeHtml(world.title)}</h3>
+              <h3 id="uv-portal-title" style="color:#f4dfab;">${escapeHtml(world.title)}</h3>
             </div>
             <button type="button" class="uv-btn" data-portal-action="close" aria-label="Close portal preview">✕</button>
           </div>
+          <div aria-hidden="true" style="width:44px;height:1px;background:rgba(214,180,106,0.55);"></div>
           <p class="uv-portal-tagline">${escapeHtml(world.tagline || '')}</p>
-          <p class="uv-portal-summary">${escapeHtml(world.previewSummary || 'This world is currently being crafted as an independent experience.')}</p>
+          <p class="uv-portal-summary" style="color:#d6cfc2;">${escapeHtml(world.previewSummary || world.cardDescription || 'This world is currently being crafted as an independent experience.')}</p>
           ${wingsHtml}
-          <div class="uv-portal-actions">
+          <div class="uv-portal-actions" style="padding-top:12px;border-top:1px solid rgba(214,180,106,0.16);">
             <button type="button" class="uv-btn uv-btn-primary" id="uv-portal-sound-btn">♪ Preview Atmosphere</button>
             <button type="button" class="uv-btn" id="uv-portal-notify-btn">Ask / Stay Updated</button>
             <button type="button" class="uv-btn" data-portal-action="close">Back to Atlas</button>
@@ -333,7 +326,9 @@ function buildWorldCompass(registry, openPortalPreview) {
       const inDomain = activeDomain === 'all' || w.domain === activeDomain;
       const inQuery =
         !q ||
-        `${w.title} ${w.tagline} ${domainMap.get(w.domain) || ''}`.toLowerCase().includes(q);
+        `${w.title} ${w.tagline || ''} ${w.cardDescription || ''} ${(w.topics || []).join(' ')} ${domainMap.get(w.domain) || ''}`
+          .toLowerCase()
+          .includes(q);
       return inDomain && inQuery;
     });
 

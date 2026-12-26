@@ -412,35 +412,35 @@ export function mount(uv) {
         : world.status === 'in-progress'
           ? 'Being Refined'
           : 'In Development';
+      const statusClass = isLive
+        ? 'is-live'
+        : world.status === 'in-progress'
+          ? 'is-in-progress'
+          : 'is-upcoming';
 
-      const mediaHtml = world.artwork
-        ? `<picture>
-             <source srcset="${escapeHtml(world.artwork)}" type="image/webp">
-             <img src="${escapeHtml(world.artworkFallback || world.artwork)}" alt="${escapeHtml(world.title)} world artwork" loading="lazy" width="1200" height="750">
-           </picture>`
-        : `<div class="na-cf-art" role="img" aria-label="Provisional visual identity for ${escapeHtml(world.title)}">
-             <div class="na-cf-art-inner">
-               <small>Scene 01 · Take 01 · Provisional</small>
-               <strong>${escapeHtml(world.title)}</strong>
-               <span>${escapeHtml(world.tagline || '')}</span>
-             </div>
-           </div>`;
+      const topics = Array.isArray(world.topics) ? world.topics : [];
+      const topicsHtml = topics.length
+        ? `<div class="na-card-topics" aria-label="Topics">${topics
+            .map((t) => `<span class="na-card-topic">${escapeHtml(t)}</span>`)
+            .join('')}</div>`
+        : '';
+      const description = world.cardDescription || world.tagline || '';
 
       el.innerHTML = `
-        <div class="na-card-media">
-          ${mediaHtml}
+        <div class="na-card-glow" aria-hidden="true"></div>
+        <div class="na-card-top">
+          <span class="na-card-domain">${escapeHtml(domainMap.get(world.domain) || world.domain)}</span>
+          <span class="na-card-status ${statusClass}">${escapeHtml(statusText)}</span>
         </div>
-        <div class="na-card-body">
-          <div class="na-card-meta">
-            <div class="na-card-meta-left">
-              <small>${escapeHtml(domainMap.get(world.domain) || world.domain)}</small>
-              <span class="na-card-status">${escapeHtml(statusText)}</span>
-            </div>
-            <span class="na-card-arrow" aria-hidden="true">${isLive ? '↗' : '◌'}</span>
-          </div>
-          <h3>${escapeHtml(world.title)}</h3>
-          <p>${escapeHtml(world.tagline || '')}</p>
-          <span class="na-card-mood">♪ ${escapeHtml(world.audio?.label || 'Atmosphere')}</span>
+        <h3>${escapeHtml(world.title)}</h3>
+        <div class="na-card-hairline" aria-hidden="true"></div>
+        <p class="na-card-desc">${escapeHtml(description)}</p>
+        ${topicsHtml}
+        <div class="na-card-foot">
+          <span class="na-card-cta">
+            <span>Explore This World</span>
+            <span class="na-card-arrow" aria-hidden="true">${isLive ? '↗' : '→'}</span>
+          </span>
         </div>
       `;
 

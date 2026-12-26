@@ -1046,11 +1046,11 @@ body.uv-home-body {
   margin-right: 4px;
 }
 
-/* ---------- Portals Grid ---------- */
+/* ---------- Portals Grid (Luxury Editorial: 3 Desktop / 2 Tablet / 1 Mobile) ---------- */
 .na-portals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .na-portals-grid[hidden],
@@ -1064,23 +1064,58 @@ body.uv-home-body {
   flex-direction: column;
   text-decoration: none;
   text-align: left;
-  padding: 0;
-  border: 1px solid rgba(244, 238, 227, 0.12);
-  border-radius: 12px;
+  width: 100%;
+  min-height: 316px;
+  padding: 28px 26px 24px;
+  border: 1px solid rgba(214, 180, 106, 0.28);
+  border-radius: 8px;
   overflow: hidden;
-  background: var(--surface);
+  background: linear-gradient(165deg, #110f0c 0%, #0b0908 100%);
   color: var(--ink);
+  font-family: inherit;
   cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease, opacity 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.na-portal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 26px;
+  right: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(241, 215, 155, 0.45), transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.na-card-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 55% at 80% 0%, rgba(214, 180, 106, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .na-portal-card:hover,
 .na-portal-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: var(--world-accent, var(--gold));
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+  transform: translateY(-3px);
+  border-color: rgba(241, 215, 155, 0.72);
+  background: linear-gradient(165deg, #16130f 0%, #0e0c09 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(214, 180, 106, 0.18);
   outline: none;
+}
+
+.na-portal-card:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.na-portal-card:hover .na-card-glow,
+.na-portal-card:focus-visible .na-card-glow {
+  opacity: 1;
 }
 
 .na-portal-card.is-dimmed {
@@ -1088,157 +1123,186 @@ body.uv-home-body {
 }
 
 .na-portal-card.is-highlighted {
-  border-color: var(--world-accent, var(--gold));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--world-accent, var(--gold)) 45%, transparent);
+  border-color: rgba(241, 215, 155, 0.72);
+  box-shadow: 0 0 0 1px rgba(214, 180, 106, 0.35);
 }
 
-.na-card-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #0a0908;
-  border-bottom: 1px solid rgba(244, 238, 227, 0.06);
-}
-
-.na-card-media picture,
-.na-card-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.na-portal-card:hover .na-card-media img,
-.na-portal-card:focus-visible .na-card-media img {
-  transform: scale(1.02);
-}
-
-/* Provisional original Coffee & Frames cinematic card artwork */
-.na-cf-art {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 76% 24%, rgba(212, 122, 58, 0.4), transparent 52%),
-    radial-gradient(ellipse at 18% 85%, rgba(79, 131, 128, 0.28), transparent 54%),
-    linear-gradient(140deg, #16110e 0%, #261a14 55%, #120e0b 100%);
-}
-
-.na-cf-art::before,
-.na-cf-art::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 12px;
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 10px,
-    rgba(239, 229, 212, 0.16) 10px 20px,
-    transparent 20px 30px
-  );
-}
-.na-cf-art::before { top: 8px; }
-.na-cf-art::after { bottom: 8px; }
-
-.na-cf-art-inner {
-  display: grid;
-  gap: 5px;
+.na-card-top {
   position: relative;
   z-index: 1;
-}
-
-.na-cf-art-inner small {
-  font: 500 9px/1 var(--mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #e6a972;
-}
-
-.na-cf-art-inner strong {
-  font: 500 clamp(24px, 3vw, 34px)/1.05 var(--serif);
-  letter-spacing: 0.04em;
-  color: #efe5d4;
-}
-
-.na-cf-art-inner span {
-  font-size: 11px;
-  color: #d6c5ad;
-}
-
-.na-card-meta-left {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 8px 10px;
+  margin-bottom: 22px;
+}
+
+.na-card-domain {
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .na-card-status {
-  padding: 4px 9px;
+  padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid color-mix(in srgb, var(--world-accent, var(--gold)) 45%, transparent);
-  color: #efe7d8;
-  font: 500 9px/1 var(--mono);
+  background: rgba(214, 180, 106, 0.06);
+  border: 1px solid rgba(214, 180, 106, 0.36);
+  color: #efe5d2;
+  font: 500 9.5px/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.na-card-body {
-  padding: 16px 18px 18px;
-  display: grid;
-  gap: 6px;
-  flex: 1;
-  align-content: start;
+.na-card-status.is-live {
+  background: var(--gold);
+  border-color: rgba(241, 215, 155, 0.75);
+  color: #110f0b;
+  font-weight: 600;
 }
 
-.na-card-meta {
+.na-card-status.is-in-progress {
+  background: rgba(216, 180, 148, 0.1);
+  border-color: rgba(216, 180, 148, 0.55);
+  color: #f3dcc4;
+}
+
+.na-portal-card h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  font: 600 31px/1.08 var(--serif);
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #fffaf0 0%, #f0d79c 55%, #c79f54 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.na-card-hairline {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 1px;
+  background: rgba(214, 180, 106, 0.55);
+  margin-bottom: 16px;
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.na-portal-card:hover .na-card-hairline,
+.na-portal-card:focus-visible .na-card-hairline {
+  width: 72px;
+  background: var(--gold-bright);
+}
+
+.na-card-desc {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #dcd5c8;
+  line-height: 1.62;
+}
+
+.na-card-topics {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px;
 }
 
-.na-card-meta small {
-  font: 500 9px/1 var(--mono);
+.na-card-topic {
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(244, 238, 227, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  color: #bfb7a8;
+}
+
+.na-card-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 180, 106, 0.14);
+}
+
+.na-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(214, 180, 106, 0.42);
+  background: rgba(214, 180, 106, 0.05);
+  font: 600 10.5px/1 var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--world-accent, var(--gold));
+  color: var(--gold-bright);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.na-portal-card:hover .na-card-cta,
+.na-portal-card:focus-visible .na-card-cta {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: #110f0b;
 }
 
 .na-card-arrow {
-  color: var(--world-accent, var(--gold));
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
+  letter-spacing: 0;
 }
 
-.na-card-body h3 {
-  margin: 0;
-  font: 500 24px/1.12 var(--serif);
-  color: var(--ink);
+@media (max-width: 1023px) and (min-width: 680px) {
+  .na-portals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .na-portal-card {
+    padding: 24px 22px 22px;
+    min-height: 300px;
+  }
+  .na-portal-card h3 {
+    font-size: 28px;
+  }
 }
 
-.na-card-body p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
+@media (max-width: 679px) {
+  .na-portals-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .na-portal-card {
+    padding: 22px 20px 20px;
+    min-height: auto;
+  }
+  .na-portal-card h3 {
+    font-size: 27px;
+  }
+  .na-card-desc {
+    font-size: 13.5px;
+  }
 }
 
-.na-card-mood {
-  margin-top: auto;
-  padding-top: 8px;
-  font: 400 10px/1 var(--mono);
-  letter-spacing: 0.1em;
-  color: var(--soft);
+@media (forced-colors: active) {
+  .na-portal-card h3 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
 }
 
 /* ---------- Constellation Map View ---------- */
@@ -1633,7 +1697,15 @@ body.uv-home-body {
   .na-seq-whisper,
   .na-seq-name,
   .na-seq-rule,
-  .na-seq-tagline {
+  .na-seq-tagline,
+  .na-portal-card,
+  .na-card-glow,
+  .na-card-hairline,
+  .na-card-cta {
     transition-duration: 0.01ms !important;
+  }
+  .na-portal-card:hover,
+  .na-portal-card:focus-visible {
+    transform: none !important;
   }
 }

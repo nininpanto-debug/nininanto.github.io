@@ -26,16 +26,44 @@
     },
     "transition": "fade",
     "confirmedLanguages": [
-      { "native": "മലയാളം", "label": "Malayalam" },
-      { "native": "English", "label": "English" }
+      {
+        "native": "മലയാളം",
+        "label": "Malayalam"
+      },
+      {
+        "native": "English",
+        "label": "English"
+      }
     ],
-    "verifiedRoles": ["Actor", "Director"],
-    "verifiedIdentities": ["Writer", "Entrepreneur"],
+    "verifiedRoles": [
+      "Actor",
+      "Director"
+    ],
+    "verifiedIdentities": [
+      "Writer",
+      "Entrepreneur"
+    ],
     "currentlyBuilding": [
-      { "label": "Repairing & elevating Life & Mirror", "worldId": "life-mirror", "stage": "Stage 3" },
-      { "label": "Designing The Grand Library (Writer World)", "worldId": "writer", "stage": "Stage 4" },
-      { "label": "Shaping Coffee & Frames creative community", "worldId": "coffee-and-frames", "stage": "Stage 5" },
-      { "label": "Developing short film concept — Thoofan", "worldId": "acting-direction", "stage": "In Development" }
+      {
+        "label": "Repairing & elevating Life & Mirror",
+        "worldId": "life-mirror",
+        "stage": "Stage 3"
+      },
+      {
+        "label": "Designing The Grand Library (Writer World)",
+        "worldId": "writer",
+        "stage": "Stage 4"
+      },
+      {
+        "label": "Shaping Coffee & Frames creative community",
+        "worldId": "coffee-and-frames",
+        "stage": "Stage 5"
+      },
+      {
+        "label": "Developing short film concept — Thoofan",
+        "worldId": "acting-direction",
+        "stage": "In Development"
+      }
     ]
   },
   "contact": {
@@ -52,20 +80,60 @@
     "note": "Do not store sensitive personal data or private PDFs on public GitHub Pages."
   },
   "moods": [
-    { "id": "reflect", "label": "Reflect & feel" },
-    { "id": "cinema", "label": "Cinema & collaboration" },
-    { "id": "build", "label": "Build & strategize" },
-    { "id": "create", "label": "Create & experiment" },
-    { "id": "purpose", "label": "Purpose & clarity" }
+    {
+      "id": "reflect",
+      "label": "Reflect & feel"
+    },
+    {
+      "id": "cinema",
+      "label": "Cinema & collaboration"
+    },
+    {
+      "id": "build",
+      "label": "Build & strategize"
+    },
+    {
+      "id": "create",
+      "label": "Create & experiment"
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose & clarity"
+    }
   ],
   "domains": [
-    { "id": "cinema", "label": "Cinema & Stage" },
-    { "id": "reflection", "label": "Reflection & Mind" },
-    { "id": "literary", "label": "Writing & Books" },
-    { "id": "ventures", "label": "Business & Law" },
-    { "id": "creativity", "label": "Studio & Art" },
-    { "id": "purpose", "label": "Purpose & Future" },
-    { "id": "community", "label": "Community & Film" }
+    {
+      "id": "cinema",
+      "label": "Cinema & Stage"
+    },
+    {
+      "id": "reflection",
+      "label": "Reflection & Mind"
+    },
+    {
+      "id": "literary",
+      "label": "Writing & Books"
+    },
+    {
+      "id": "business",
+      "label": "Business & Growth"
+    },
+    {
+      "id": "law",
+      "label": "Law & Awareness"
+    },
+    {
+      "id": "creativity",
+      "label": "Studio & Art"
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose & Future"
+    },
+    {
+      "id": "community",
+      "label": "Community & Film"
+    }
   ],
   "worlds": [
     {
@@ -74,7 +142,10 @@
       "tagline": "Every character has a story. Every story deserves to be lived.",
       "previewSummary": "Existing acting and direction showcase featuring character looks, coaching reels and project notes. Further layout refinements and Option B casting protection are queued for Stage 3.",
       "domain": "cinema",
-      "moodTags": ["cinema", "create"],
+      "moodTags": [
+        "cinema",
+        "create"
+      ],
       "url": "pages/acting-direction.html",
       "module": null,
       "style": "css/acting-direction.css",
@@ -87,7 +158,10 @@
         "secondary": "#7d2929",
         "text": "#f4f0e8"
       },
-      "typography": { "display": "Cinzel", "body": "Poppins" },
+      "typography": {
+        "display": "Cinzel",
+        "body": "Poppins"
+      },
       "artwork": "assets/optimized/worlds/02-acting-direction.webp",
       "artworkFallback": "assets/images/worlds/02-acting-direction.png",
       "artworkRatio": "3/2",
@@ -98,7 +172,15 @@
         "trackUrl": null,
         "supportsNarration": false
       },
-      "features": { "castingEntry": true }
+      "features": {
+        "castingEntry": true
+      },
+      "cardDescription": "Acting and direction showcase presenting existing character looks, project notes and an entry path toward a verified casting request area.",
+      "topics": [
+        "Acting",
+        "Direction",
+        "Cinema"
+      ]
     },
     {
       "id": "life-mirror",
@@ -106,7 +188,10 @@
       "tagline": "See life. Reflect. Grow.",
       "previewSummary": "An independent sanctuary for honest reflections, life notes and private one-to-one conversations. Styling and script repairs are scheduled for Stage 3 before reopening this portal directly.",
       "domain": "reflection",
-      "moodTags": ["reflect", "purpose"],
+      "moodTags": [
+        "reflect",
+        "purpose"
+      ],
       "url": "pages/life-mirror.html",
       "module": null,
       "style": "css/life-mirror.css",
@@ -119,7 +204,10 @@
         "secondary": "#6c6478",
         "text": "#f2ece6"
       },
-      "typography": { "display": "Cormorant Garamond", "body": "Inter" },
+      "typography": {
+        "display": "Cormorant Garamond",
+        "body": "Inter"
+      },
       "artwork": "assets/optimized/worlds/01-life-and-mirror.webp",
       "artworkFallback": "assets/images/worlds/01-life-and-mirror.png",
       "artworkRatio": "3/2",
@@ -129,7 +217,13 @@
         "defaultGain": 0.4,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "An independent space for honest reflections, life notes and thoughtful conversations — currently being repaired and refined before reopening.",
+      "topics": [
+        "Reflections",
+        "Life Notes",
+        "Conversations"
+      ]
     },
     {
       "id": "writer",
@@ -137,7 +231,10 @@
       "tagline": "Step inside The Grand Library — where pages breathe and stories live.",
       "previewSummary": "Planned as an original, atmospheric grand library featuring six physical wings — My Books, Stories, Screenplays, Reflections, Ideas & Concepts, and Literary Collection — with interactive page-turning books, a calm reader and independent narration controls.",
       "domain": "literary",
-      "moodTags": ["reflect", "create"],
+      "moodTags": [
+        "reflect",
+        "create"
+      ],
       "url": "pages/writer.html",
       "module": null,
       "style": null,
@@ -151,7 +248,10 @@
         "secondary": "#7d3528",
         "text": "#f4ead9"
       },
-      "typography": { "display": "Newsreader", "body": "EB Garamond" },
+      "typography": {
+        "display": "Newsreader",
+        "body": "EB Garamond"
+      },
       "artwork": "assets/optimized/worlds/03-writer-v2.webp",
       "artworkFallback": "assets/images/worlds/03-writer.png",
       "artworkRatio": "3/2",
@@ -169,6 +269,12 @@
         "Reflections",
         "Ideas & Concepts",
         "Literary Collection"
+      ],
+      "cardDescription": "Planned as The Grand Library — an atmospheric home for stories, screenplays, reflections and ideas, including This Is Life (work in development).",
+      "topics": [
+        "Grand Library",
+        "Stories",
+        "Screenplays"
       ]
     },
     {
@@ -176,8 +282,10 @@
       "title": "You Can Do Business",
       "tagline": "Strategy, grit and ideas built with intention.",
       "previewSummary": "Upcoming space dedicated to practical business thinking, venture notes and collaboration inquiries. Real projects and case studies will be added as confirmed.",
-      "domain": "ventures",
-      "moodTags": ["build"],
+      "domain": "business",
+      "moodTags": [
+        "build"
+      ],
       "url": "pages/youcando-business.html",
       "module": null,
       "style": null,
@@ -190,7 +298,10 @@
         "secondary": "#38414a",
         "text": "#f3efe8"
       },
-      "typography": { "display": "Space Grotesk", "body": "DM Sans" },
+      "typography": {
+        "display": "Space Grotesk",
+        "body": "DM Sans"
+      },
       "artwork": "assets/optimized/worlds/04-youcando-business-v2.webp",
       "artworkFallback": "assets/images/worlds/04-youcando-business.png",
       "artworkRatio": "16/9",
@@ -200,7 +311,13 @@
         "defaultGain": 0.36,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "Hospitality consulting, business guidance and practical strategies for entrepreneurs — built around structured thinking and real-world clarity.",
+      "topics": [
+        "Hospitality Consulting",
+        "Guidance",
+        "Strategy"
+      ]
     },
     {
       "id": "elevenstudio-creative",
@@ -208,7 +325,10 @@
       "tagline": "Visual craft, bold concepts and creative direction.",
       "previewSummary": "Upcoming creative studio showcase exploring visual storytelling, design experiments and collaboration briefs. Work samples will be added when ready.",
       "domain": "creativity",
-      "moodTags": ["create", "build"],
+      "moodTags": [
+        "create",
+        "build"
+      ],
       "url": "pages/elevenstudio-creative.html",
       "module": null,
       "style": null,
@@ -221,7 +341,10 @@
         "secondary": "#4f7cff",
         "text": "#f6f5f2"
       },
-      "typography": { "display": "Space Grotesk", "body": "Inter" },
+      "typography": {
+        "display": "Space Grotesk",
+        "body": "Inter"
+      },
       "artwork": "assets/optimized/worlds/05-eleven-studio-creatives.webp",
       "artworkFallback": "assets/images/worlds/05-eleven-studio-creatives.png",
       "artworkRatio": "16/9",
@@ -231,7 +354,13 @@
         "defaultGain": 0.36,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "An upcoming studio space focused on visual storytelling, design concepts and creative collaboration briefs as work samples are curated.",
+      "topics": [
+        "Visual Craft",
+        "Design",
+        "Concepts"
+      ]
     },
     {
       "id": "mission333",
@@ -239,7 +368,10 @@
       "tagline": "Purpose, resilience and meaningful collective impact.",
       "previewSummary": "Upcoming purpose-led initiative space. Manifesto, milestones and ways to participate will be shared once confirmed.",
       "domain": "purpose",
-      "moodTags": ["purpose", "reflect"],
+      "moodTags": [
+        "purpose",
+        "reflect"
+      ],
       "url": "pages/mission333.html",
       "module": null,
       "style": null,
@@ -252,7 +384,10 @@
         "secondary": "#c96f53",
         "text": "#f5f2eb"
       },
-      "typography": { "display": "Fraunces", "body": "Plus Jakarta Sans" },
+      "typography": {
+        "display": "Fraunces",
+        "body": "Plus Jakarta Sans"
+      },
       "artwork": "assets/optimized/worlds/06-mission333.webp",
       "artworkFallback": "assets/images/worlds/06-mission333.png",
       "artworkRatio": "16/9",
@@ -262,15 +397,24 @@
         "defaultGain": 0.42,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "An upcoming purpose-led initiative space. Verified details, manifesto and ways to follow or participate will be published once confirmed.",
+      "topics": [
+        "Purpose",
+        "Ambition",
+        "Initiative"
+      ]
     },
     {
       "id": "legal-advisor",
       "title": "Legal Advisor",
       "tagline": "Clarity, trust and principled guidance.",
       "previewSummary": "Upcoming guidance space designed for clarity, structured resources and responsible scope disclaimers. Credentials and practice details will be added only after confirmation.",
-      "domain": "ventures",
-      "moodTags": ["purpose", "build"],
+      "domain": "law",
+      "moodTags": [
+        "purpose",
+        "build"
+      ],
       "url": "pages/legal-advisor.html",
       "module": null,
       "style": null,
@@ -283,7 +427,10 @@
         "secondary": "#e8e3d9",
         "text": "#f4f1ea"
       },
-      "typography": { "display": "EB Garamond", "body": "Inter" },
+      "typography": {
+        "display": "EB Garamond",
+        "body": "Inter"
+      },
       "artwork": "assets/optimized/worlds/07-legal-advisor.webp",
       "artworkFallback": "assets/images/worlds/07-legal-advisor.png",
       "artworkRatio": "16/9",
@@ -293,7 +440,13 @@
         "defaultGain": 0.25,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "Planned educational platform sharing general legal awareness and plain-language information only. Not legal advice or professional representation.",
+      "topics": [
+        "Legal Awareness",
+        "Plain Guides",
+        "Educational"
+      ]
     },
     {
       "id": "ai-ninin",
@@ -301,7 +454,10 @@
       "tagline": "Curiosity, intelligent systems and future thinking.",
       "previewSummary": "Upcoming lab for AI explorations, practical workflows and curious experiments. Live prototypes will be added as they are built.",
       "domain": "purpose",
-      "moodTags": ["create", "build"],
+      "moodTags": [
+        "create",
+        "build"
+      ],
       "url": "pages/ai-ninin.html",
       "module": null,
       "style": null,
@@ -314,7 +470,10 @@
         "secondary": "#8b72ff",
         "text": "#eaf4f8"
       },
-      "typography": { "display": "Space Grotesk", "body": "JetBrains Mono" },
+      "typography": {
+        "display": "Space Grotesk",
+        "body": "JetBrains Mono"
+      },
       "artwork": "assets/optimized/worlds/08-ai-ninin.webp",
       "artworkFallback": "assets/images/worlds/08-ai-ninin.png",
       "artworkRatio": "16/9",
@@ -324,7 +483,13 @@
         "defaultGain": 0.34,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "An upcoming lab dedicated to practical AI explorations, everyday workflows and curious experiments in intelligent tools and systems.",
+      "topics": [
+        "AI Systems",
+        "Workflows",
+        "Experiments"
+      ]
     },
     {
       "id": "art-studio",
@@ -332,7 +497,10 @@
       "tagline": "Texture, imagination and living handmade art.",
       "previewSummary": "Upcoming sunlit gallery showcasing drawings, handmade crafts and creative process stories as artworks are photographed and curated.",
       "domain": "creativity",
-      "moodTags": ["create", "reflect"],
+      "moodTags": [
+        "create",
+        "reflect"
+      ],
       "url": "pages/art-studio.html",
       "module": null,
       "style": null,
@@ -345,7 +513,10 @@
         "secondary": "#355c7d",
         "text": "#231f1b"
       },
-      "typography": { "display": "DM Serif Display", "body": "Work Sans" },
+      "typography": {
+        "display": "DM Serif Display",
+        "body": "Work Sans"
+      },
       "artwork": "assets/optimized/worlds/09-arts-and-crafts.webp",
       "artworkFallback": "assets/images/worlds/09-arts-and-crafts.png",
       "artworkRatio": "16/9",
@@ -355,7 +526,13 @@
         "defaultGain": 0.35,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "A creative space for drawings, handmade crafts, artistic experiments and documenting the creative process.",
+      "topics": [
+        "Handmade Art",
+        "Drawings",
+        "Process"
+      ]
     },
     {
       "id": "coffee-and-frames",
@@ -363,7 +540,10 @@
       "tagline": "Where Talent Meets Opportunity.",
       "previewSummary": "An upcoming creative community and future production company uniting actors, directors, writers, cinematographers, editors and technicians to collaborate on reels, ads, short films, independent cinema and feature films.",
       "domain": "community",
-      "moodTags": ["cinema", "create"],
+      "moodTags": [
+        "cinema",
+        "create"
+      ],
       "url": "pages/coffee-and-frames.html",
       "module": null,
       "style": null,
@@ -376,13 +556,21 @@
         "secondary": "#4f8380",
         "text": "#efe5d4"
       },
-      "typography": { "display": "Barlow Condensed", "body": "DM Sans" },
+      "typography": {
+        "display": "Barlow Condensed",
+        "body": "DM Sans"
+      },
       "artwork": null,
       "artworkFallback": null,
       "artworkRatio": "16/9",
       "provisionalIdentity": {
         "theme": "roasted-espresso-cinema",
-        "motifs": ["coffee", "35mm-film-frames", "creative-collaboration", "clapper-slate"]
+        "motifs": [
+          "coffee",
+          "35mm-film-frames",
+          "creative-collaboration",
+          "clapper-slate"
+        ]
       },
       "requiresPlaceholderDisclosure": true,
       "audio": {
@@ -391,7 +579,13 @@
         "defaultGain": 0.4,
         "trackUrl": null,
         "supportsNarration": false
-      }
+      },
+      "cardDescription": "An upcoming creative community and future production company connecting talent and technicians across reels, ads, short films and cinema.",
+      "topics": [
+        "Film Community",
+        "Collaboration",
+        "Cinema"
+      ]
     }
   ]
 }
