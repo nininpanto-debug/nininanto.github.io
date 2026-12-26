@@ -145,6 +145,7 @@
   border: 0;
   color: var(--uv-text);
   font: 500 12px/1 var(--uv-font);
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -519,14 +520,184 @@
   color: var(--uv-muted);
 }
 
+/* ---------- Portal in Development Preview Sheet ---------- */
+.uv-portal-sheet {
+  width: min(640px, 100%);
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  background: var(--uv-sheet-bg, #100f0d);
+  border: 1px solid color-mix(in srgb, var(--uv-sheet-accent, #d6b46a) 40%, transparent);
+  border-radius: 18px;
+  color: var(--uv-text);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  display: grid;
+  overflow-x: hidden;
+}
+
+.uv-portal-media {
+  position: relative;
+  width: 100%;
+  background: #070606;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  max-height: 360px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.uv-portal-media img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.uv-portal-provisional {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 72% 24%, rgba(212, 122, 58, 0.34), transparent 54%),
+    radial-gradient(ellipse at 22% 82%, rgba(79, 131, 128, 0.24), transparent 52%),
+    linear-gradient(140deg, #16110e 0%, #241913 58%, #120e0b 100%);
+}
+
+.uv-portal-provisional::before,
+.uv-portal-provisional::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    rgba(239, 229, 212, 0.14) 12px 24px,
+    transparent 24px 36px
+  );
+}
+.uv-portal-provisional::before { top: 8px; }
+.uv-portal-provisional::after { bottom: 8px; }
+
+.uv-portal-provisional-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+}
+
+.uv-portal-provisional-inner small {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #e6a972;
+  text-transform: uppercase;
+}
+
+.uv-portal-provisional-inner strong {
+  font-family: var(--uv-serif);
+  font-size: clamp(28px, 5vw, 42px);
+  letter-spacing: 0.04em;
+  color: #efe5d4;
+}
+
+.uv-portal-provisional-inner span {
+  font-size: 13px;
+  color: #d6c5ad;
+}
+
+.uv-portal-body {
+  padding: 22px 24px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.uv-portal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.uv-portal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.uv-portal-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--uv-sheet-accent, #d6b46a) 50%, transparent);
+  color: var(--uv-sheet-accent, #f1d79b);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.uv-portal-top h3 {
+  margin: 0;
+  font-family: var(--uv-serif);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.uv-portal-tagline {
+  margin: 0;
+  color: var(--uv-sheet-accent, #f1d79b);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.uv-portal-summary {
+  margin: 0;
+  color: var(--uv-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.uv-portal-wings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.uv-portal-wings span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  color: #dfd7ca;
+}
+
+.uv-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
 @media (max-width: 520px) {
   .uv-dock-pill .uv-label-hide-sm {
     display: none;
   }
-  .uv-modal-actions {
+  .uv-modal-actions,
+  .uv-portal-actions {
     flex-direction: column;
   }
-  .uv-modal-actions .uv-btn {
+  .uv-modal-actions .uv-btn,
+  .uv-portal-actions .uv-btn {
     justify-content: center;
     padding: 11px 16px;
   }
