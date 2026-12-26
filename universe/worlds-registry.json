@@ -152,7 +152,7 @@
         "text": "#f4ead9"
       },
       "typography": { "display": "Newsreader", "body": "EB Garamond" },
-      "artwork": "assets/optimized/worlds/03-writer.webp",
+      "artwork": "assets/optimized/worlds/03-writer-v2.webp",
       "artworkFallback": "assets/images/worlds/03-writer.png",
       "artworkRatio": "3/2",
       "audio": {
@@ -191,7 +191,7 @@
         "text": "#f3efe8"
       },
       "typography": { "display": "Space Grotesk", "body": "DM Sans" },
-      "artwork": "assets/optimized/worlds/04-youcando-business.webp",
+      "artwork": "assets/optimized/worlds/04-youcando-business-v2.webp",
       "artworkFallback": "assets/images/worlds/04-youcando-business.png",
       "artworkRatio": "16/9",
       "audio": {
