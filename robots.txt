@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pages/casting-profile.html
+Disallow: /assets/documents/
+
+Sitemap: https://nininanto.site/sitemap.xml
