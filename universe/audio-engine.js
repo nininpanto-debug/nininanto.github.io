@@ -8,91 +8,91 @@ const STORAGE_KEY = 'uv_audio_prefs_v1';
 
 const PRESETS = {
   cosmos: {
-    freqs: [110, 164.81, 220, 329.63],
-    wave: 'sine',
-    filterHz: 520,
-    noiseLevel: 0.018,
-    noiseFilterHz: 320,
+    freqs: [146.83, 220.0, 293.66, 369.99, 440.0],
+    wave: 'triangle',
+    filterHz: 1180,
+    noiseLevel: 0.028,
+    noiseFilterHz: 860,
     lfoHz: 0.08,
   },
   cinema: {
-    freqs: [73.42, 110, 146.83, 220],
+    freqs: [110.0, 164.81, 220.0, 261.63],
     wave: 'sawtooth',
-    filterHz: 290,
-    noiseLevel: 0.012,
-    noiseFilterHz: 180,
+    filterHz: 640,
+    noiseLevel: 0.018,
+    noiseFilterHz: 480,
     lfoHz: 0.06,
   },
   reflection: {
-    freqs: [130.81, 196.0, 246.94, 329.63],
+    freqs: [196.0, 246.94, 293.66, 392.0],
     wave: 'triangle',
-    filterHz: 460,
-    noiseLevel: 0.048,
-    noiseFilterHz: 950,
+    filterHz: 960,
+    noiseLevel: 0.045,
+    noiseFilterHz: 1100,
     lfoHz: 0.09,
   },
   library: {
-    freqs: [98.0, 146.83, 196.0, 246.94],
+    freqs: [146.83, 220.0, 293.66, 329.63],
     wave: 'triangle',
-    filterHz: 400,
-    noiseLevel: 0.036,
-    noiseFilterHz: 540,
+    filterHz: 880,
+    noiseLevel: 0.042,
+    noiseFilterHz: 780,
     lfoHz: 0.07,
   },
   momentum: {
-    freqs: [110, 164.81, 246.94],
+    freqs: [164.81, 246.94, 329.63, 440.0],
     wave: 'triangle',
-    filterHz: 600,
-    noiseLevel: 0.014,
-    noiseFilterHz: 420,
+    filterHz: 1120,
+    noiseLevel: 0.018,
+    noiseFilterHz: 720,
     lfoHz: 0.22,
   },
   studio: {
-    freqs: [146.83, 220, 293.66, 369.99],
-    wave: 'sine',
-    filterHz: 780,
-    noiseLevel: 0.02,
-    noiseFilterHz: 1100,
+    freqs: [220.0, 293.66, 369.99, 440.0],
+    wave: 'triangle',
+    filterHz: 1320,
+    noiseLevel: 0.022,
+    noiseFilterHz: 1200,
     lfoHz: 0.14,
   },
   horizon: {
-    freqs: [130.81, 196.0, 261.63, 392.0],
-    wave: 'sine',
-    filterHz: 620,
-    noiseLevel: 0.026,
-    noiseFilterHz: 680,
+    freqs: [196.0, 261.63, 329.63, 392.0],
+    wave: 'triangle',
+    filterHz: 1150,
+    noiseLevel: 0.028,
+    noiseFilterHz: 880,
     lfoHz: 0.07,
   },
   chamber: {
-    freqs: [98.0, 146.83, 220],
-    wave: 'sine',
-    filterHz: 340,
-    noiseLevel: 0.008,
-    noiseFilterHz: 260,
+    freqs: [146.83, 220.0, 293.66],
+    wave: 'triangle',
+    filterHz: 720,
+    noiseLevel: 0.012,
+    noiseFilterHz: 520,
     lfoHz: 0.05,
   },
   neural: {
-    freqs: [123.47, 185.0, 277.18, 369.99],
-    wave: 'sine',
-    filterHz: 880,
-    noiseLevel: 0.022,
-    noiseFilterHz: 1400,
+    freqs: [185.0, 277.18, 369.99, 493.88],
+    wave: 'triangle',
+    filterHz: 1480,
+    noiseLevel: 0.024,
+    noiseFilterHz: 1500,
     lfoHz: 0.18,
   },
   gallery: {
-    freqs: [174.61, 261.63, 329.63, 440],
-    wave: 'sine',
-    filterHz: 740,
-    noiseLevel: 0.015,
-    noiseFilterHz: 820,
+    freqs: [261.63, 329.63, 392.0, 523.25],
+    wave: 'triangle',
+    filterHz: 1260,
+    noiseLevel: 0.018,
+    noiseFilterHz: 960,
     lfoHz: 0.1,
   },
   'cafe-frames': {
-    freqs: [110, 138.59, 164.81, 220],
+    freqs: [164.81, 207.65, 246.94, 329.63],
     wave: 'triangle',
-    filterHz: 480,
-    noiseLevel: 0.032,
-    noiseFilterHz: 620,
+    filterHz: 940,
+    noiseLevel: 0.036,
+    noiseFilterHz: 820,
     lfoHz: 0.11,
   },
 };
@@ -143,6 +143,7 @@ export class UniverseAudioEngine {
     this.listeners = new Set();
 
     document.addEventListener('visibilitychange', () => this.#handleVisibility());
+    window.addEventListener('pageshow', () => this.#handlePageShow());
   }
 
   onChange(cb) {
@@ -176,6 +177,12 @@ export class UniverseAudioEngine {
     if (!AudioCtx) return false;
     this.ctx = new AudioCtx();
     this.masterGain = this.ctx.createGain();
+    this.compressor = this.ctx.createDynamicsCompressor();
+    this.compressor.threshold.value = -14;
+    this.compressor.knee.value = 12;
+    this.compressor.ratio.value = 3;
+    this.compressor.attack.value = 0.015;
+    this.compressor.release.value = 0.25;
     this.ambientBus = this.ctx.createGain();
     this.sceneGain = this.ctx.createGain();
     this.duckGain = this.ctx.createGain();
@@ -183,8 +190,9 @@ export class UniverseAudioEngine {
 
     this.ambientBus.connect(this.sceneGain);
     this.sceneGain.connect(this.duckGain);
-    this.duckGain.connect(this.masterGain);
-    this.narrationBus.connect(this.masterGain);
+    this.duckGain.connect(this.compressor);
+    this.narrationBus.connect(this.compressor);
+    this.compressor.connect(this.masterGain);
     this.masterGain.connect(this.ctx.destination);
 
     this.masterGain.gain.value = this.muted ? 0 : 1;
@@ -205,9 +213,11 @@ export class UniverseAudioEngine {
     try {
       if (this.ctx.state === 'suspended') await this.ctx.resume();
       this.unlocked = true;
-      if (!this.muted) {
-        this.#fadeGain(this.masterGain, 1, 0.45);
-        this.crossfadeTo(this.currentProfile, 1.0);
+      if (this.muted) {
+        this.#fadeGain(this.masterGain, 0, 0.2);
+      } else {
+        this.#fadeGain(this.masterGain, 1, 0.35);
+        this.crossfadeTo(this.currentProfile, 0.8);
       }
     } catch {
       this.unlocked = false;
@@ -312,7 +322,7 @@ export class UniverseAudioEngine {
     const deckGain = this.ctx.createGain();
     deckGain.gain.setValueAtTime(0.0001, now);
     deckGain.gain.exponentialRampToValueAtTime(
-      Math.max(0.001, profile.defaultGain * 0.45),
+      Math.min(0.85, Math.max(0.12, profile.defaultGain * 1.55)),
       now + Math.max(0.2, fadeSeconds)
     );
 
@@ -324,7 +334,7 @@ export class UniverseAudioEngine {
     const lfo = this.ctx.createOscillator();
     const lfoGain = this.ctx.createGain();
     lfo.frequency.value = preset.lfoHz;
-    lfoGain.gain.value = preset.filterHz * 0.24;
+    lfoGain.gain.value = preset.filterHz * 0.2;
     lfo.connect(lfoGain);
     lfoGain.connect(filter.frequency);
     lfo.start(now);
@@ -336,7 +346,7 @@ export class UniverseAudioEngine {
       osc.type = preset.wave;
       osc.frequency.value = freq;
       osc.detune.value = (idx % 2 === 0 ? -1 : 1) * (3 + idx * 1.5);
-      voiceGain.gain.value = 0.22 / preset.freqs.length;
+      voiceGain.gain.value = 0.44 / preset.freqs.length;
       osc.connect(voiceGain);
       voiceGain.connect(filter);
       osc.start(now);
@@ -462,6 +472,17 @@ export class UniverseAudioEngine {
       this.ctx.suspend().catch(() => {});
     } else if (!this.muted) {
       this.ctx.resume().catch(() => {});
+    }
+    this.#emit();
+  }
+
+  #handlePageShow() {
+    if (!this.ctx || !this.unlocked || this.muted) return;
+    if (this.ctx.state !== 'running') {
+      this.ctx.resume().catch(() => {});
+    }
+    if (!this.activeDeck) {
+      this.crossfadeTo(this.currentProfile, 0.8);
     }
     this.#emit();
   }

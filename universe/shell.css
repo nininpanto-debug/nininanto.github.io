@@ -692,6 +692,21 @@
 }
 
 @media (max-width: 520px) {
+  .uv-dock {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .uv-dock-pill {
+    padding: 3px 5px;
+    background: rgba(11, 10, 9, 0.92);
+  }
+  .uv-dock-panel {
+    width: min(268px, calc(100vw - 20px));
+    padding: 12px 14px;
+    gap: 10px;
+    background: rgba(11, 10, 9, 0.96);
+  }
   .uv-dock-pill .uv-label-hide-sm {
     display: none;
   }

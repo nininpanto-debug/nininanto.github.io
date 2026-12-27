@@ -142,7 +142,7 @@ export function mount(uv) {
     markSeen();
     document.body.style.overflow = '';
     if (settleAudio && audioEngine) {
-      audioEngine.setSceneAttenuation(0.65, instant ? 0.35 : 1.4);
+      audioEngine.setSceneAttenuation(0.9, instant ? 0.35 : 1.2);
     }
     if (instant || REDUCED_MOTION()) {
       stopDust();
@@ -203,7 +203,7 @@ export function mount(uv) {
 
   if (alreadySeen || window.location.hash) {
     aperture?.classList.add('is-instant', 'is-hidden');
-    audioEngine?.setSceneAttenuation(0.65, 0.4);
+    audioEngine?.setSceneAttenuation(0.9, 0.4);
   } else {
     openAperture();
   }
@@ -269,40 +269,35 @@ export function mount(uv) {
       },
       { threshold: 0.12 }
     );
+    const revealVisibleNow = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll('.na-reveal:not(.is-in)').forEach((el) => {
+        if (el.getBoundingClientRect().top <= vh * 1.05) {
+          el.classList.add('is-in');
+          revealObserver.unobserve(el);
+        }
+      });
+    };
     document.querySelectorAll('.na-reveal').forEach((el) => revealObserver.observe(el));
-    cleanupFns.push(() => revealObserver.disconnect());
+    revealVisibleNow();
+    window.addEventListener('pageshow', revealVisibleNow);
+    cleanupFns.push(() => {
+      revealObserver.disconnect();
+      window.removeEventListener('pageshow', revealVisibleNow);
+    });
   } else {
     document.querySelectorAll('.na-reveal').forEach((el) => el.classList.add('is-in'));
   }
 
-  // ---------- 3. Verified Languages & Currently Building Strip ----------
+  // ---------- 3. Verified Languages ----------
   const langMount = document.getElementById('na-lang-list');
   if (langMount && Array.isArray(registry.universe?.confirmedLanguages)) {
     langMount.innerHTML = registry.universe.confirmedLanguages
-      .map(
-        (l) =>
-          `<span class="na-lang-item">${escapeHtml(l.native)}<small>${escapeHtml(l.label)}</small></span>`
-      )
+      .map((l) => `<span class="na-lang-chip">${escapeHtml(l.label)}</span>`)
       .join('');
   }
 
-  const buildingMount = document.getElementById('na-building-items');
-  if (buildingMount && Array.isArray(registry.universe?.currentlyBuilding)) {
-    buildingMount.innerHTML = registry.universe.currentlyBuilding
-      .map((item) => `<span>${escapeHtml(item.label)} (${escapeHtml(item.stage)})</span>`)
-      .join('');
-  }
-
-  // ---------- 4. Expandable Origin Note & Chapters ----------
-  const originToggle = document.getElementById('origin-toggle');
-  const originDrawer = document.getElementById('origin-drawer');
-  originToggle?.addEventListener('click', () => {
-    const open = originDrawer.hidden;
-    originDrawer.hidden = !open;
-    originToggle.setAttribute('aria-expanded', String(open));
-    originToggle.textContent = open ? 'Close Note −' : 'Read Draft Origin Note +';
-  });
-
+  // ---------- 4. Chapters Accordion ----------
   document.querySelectorAll('.na-chapter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.getAttribute('aria-controls'));
@@ -310,6 +305,8 @@ export function mount(uv) {
       const open = target.hidden;
       target.hidden = !open;
       btn.setAttribute('aria-expanded', String(open));
+      const icon = btn.querySelector('.na-chapter-toggle');
+      if (icon) icon.textContent = open ? '−' : '+';
     });
   });
 
@@ -469,8 +466,16 @@ export function mount(uv) {
   });
 
   let constellationMounted = false;
-  const setView = (mode) => {
+  const VIEW_KEY = 'uv_gateway_view_v1';
+  const setView = (mode, { persist = true } = {}) => {
     const isMap = mode === 'constellation';
+    if (persist) {
+      try {
+        sessionStorage.setItem(VIEW_KEY, isMap ? 'constellation' : 'portals');
+      } catch {
+        // Ignore storage errors
+      }
+    }
     btnViewPortals?.classList.toggle('is-active', !isMap);
     btnViewConstellation?.classList.toggle('is-active', isMap);
     btnViewPortals?.setAttribute('aria-pressed', String(!isMap));
@@ -492,6 +497,14 @@ export function mount(uv) {
       constellationMounted = true;
     }
   };
+
+  try {
+    if (sessionStorage.getItem(VIEW_KEY) === 'constellation') {
+      setView('constellation', { persist: false });
+    }
+  } catch {
+    // Ignore storage errors
+  }
 
   btnViewPortals?.addEventListener('click', () => setView('portals'));
   btnViewConstellation?.addEventListener('click', () => setView('constellation'));
