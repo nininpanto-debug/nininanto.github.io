@@ -11,6 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="../css/acting-direction.css">
+  <link rel="stylesheet" href="../universe/shell.css">
+  <link rel="stylesheet" href="../worlds/acting-direction/stage-entry.css">
 </head>
 <body>
 <div id="acting-website">
@@ -32,16 +34,21 @@
         <a href="#availability">Availability</a>
         <a href="#showreel">Showreel</a>
         <a href="#contact">Contact</a>
+        <button type="button" class="ad-replay-btn ad-replay-header" data-replay-entrance aria-label="Replay soundstage entrance">↺ Replay Entrance</button>
         <a href="../" class="main-site-nav"><i class="fa-solid fa-house"></i> Main Website</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero has-stage-bg" id="home">
+      <div class="ad-stage-bg" id="acting-stage-bg" aria-hidden="true">
+        <img class="ad-stage-poster" src="../assets/optimized/acting/acting-stage-desktop-poster.webp" alt="" width="1344" height="756">
+      </div>
       <div class="hero-background"></div>
       <div class="hero-overlay"></div>
       <div class="hero-content">
+        <button type="button" class="ad-replay-btn ad-replay-hero" data-replay-entrance aria-label="Replay soundstage entrance">↺ Replay Entrance</button>
         <p class="eyebrow">ACTOR • STORYTELLER • DIRECTOR</p>
         <h1>Ninin Anto</h1>
         <p class="hero-description">Every character has a story. Every story deserves to be lived.</p>
@@ -319,5 +326,7 @@
   </footer>
 </div>
 <script src="../js/acting-direction.js"></script>
+<script type="module" src="../universe/shell.js"></script>
+<script type="module" src="../worlds/acting-direction/stage-entry.js"></script>
 </body>
 </html>

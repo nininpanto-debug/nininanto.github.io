@@ -52,10 +52,12 @@
   pointer-events: auto;
 }
 
-.uv-veil[data-transition="curtain"] {
+.uv-veil[data-transition="curtain"],
+.uv-veil[data-transition="doorway"] {
   clip-path: inset(0 50% 0 50%);
 }
-.uv-veil[data-transition="curtain"].is-active {
+.uv-veil[data-transition="curtain"].is-active,
+.uv-veil[data-transition="doorway"].is-active {
   clip-path: inset(0 0 0 0);
 }
 
