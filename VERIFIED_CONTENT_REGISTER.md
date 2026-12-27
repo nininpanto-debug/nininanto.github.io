@@ -63,4 +63,4 @@ Navigation interception inside Portals, Constellation, and World Compass prevent
 | `pages/life-mirror.html` | HTTP `200`, unstyled (`css/life-mirror.css` & `js/life-mirror.js` return `404`) | Stage 3 |
 | `pages/writer.html`, `youcando-business.html`, `elevenstudio-creative.html`, `mission333.html`, `legal-advisor.html`, `ai-ninin.html`, `art-studio.html` | HTTP `200`, **0-byte empty placeholder files** | Stages 4–6 |
 | `pages/coffee-and-frames.html` | HTTP **`404`** (serves branded `404.html` on GitHub Pages) | Stage 5 |
-| `pages/casting-profile.html` | Existing legacy casting page (Option B conversion pending backup confirmation) | Stage 3 |
+| `pages/casting-profile.html` | Dedicated **Casting Directors Profile** page (`7` confirmed languages; exclusive open download link for unchanged `ninin-anto-portfolio.pdf`; excluded from `sitemap.xml` & `robots.txt`). Legacy credits/location details remain pending confirmation. | Updated in PR #3; Option B backup/migration planned |

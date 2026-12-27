@@ -16,7 +16,7 @@ This ledger documents all **35 original files** under `assets/` prior to creatin
 
 | Original Path | Actual Format | Dimensions | Size | Referenced Today | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `assets/documents/ninin-anto-portfolio.pdf` | PDF | — | 1,351.5 KB | Yes (`acting-direction.html`, `casting-profile.html`) | **HOLD — untouched.** See `CASTING_MIGRATION_PLAN.md`. |
+| `assets/documents/ninin-anto-portfolio.pdf` | PDF | — | 1,351.5 KB | Yes (`casting-profile.html` only) | **HOLD — untouched.** Removed from public `acting-direction.html`. See `CASTING_MIGRATION_PLAN.md`. |
 | `assets/logo/logo-gold.png` | PNG | `1024×1024` | 1,302.5 KB | Yes (`index.html`) | Optimized WebP derivative generated (`192px` max) |
 | `assets/logo/logo-black.png` | PNG | `1254×1254` | 862.2 KB | No | Preserved for light worlds (*Writer*, *Arts & Crafts*) |
 | `assets/logo/logo-white.png` | PNG | `1024×1024` | 903.4 KB | No | Preserved |
