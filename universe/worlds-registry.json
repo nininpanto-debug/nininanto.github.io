@@ -27,21 +27,37 @@
     "transition": "fade",
     "confirmedLanguages": [
       {
-        "native": "മലയാളം",
         "label": "Malayalam"
       },
       {
-        "native": "English",
         "label": "English"
+      },
+      {
+        "label": "Hindi"
+      },
+      {
+        "label": "Tamil"
+      },
+      {
+        "label": "Kannada"
+      },
+      {
+        "label": "French"
+      },
+      {
+        "label": "Bengali"
       }
     ],
     "verifiedRoles": [
-      "Actor",
-      "Director"
+      "Entrepreneur",
+      "Business Consultant",
+      "Life Coach"
     ],
     "verifiedIdentities": [
-      "Writer",
-      "Entrepreneur"
+      "Actor",
+      "Director",
+      "Influencer",
+      "Content Creator"
     ],
     "currentlyBuilding": [
       {
