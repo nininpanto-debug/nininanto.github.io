@@ -21,24 +21,23 @@ This register is the **strict truth gate** for all copy published on the central
 | Public WhatsApp | `+916238751326` | **Verified and approved** | Yes (via Review-Before-Send modal) | Configured in `universe/worlds-registry.json` |
 | Public Email | `nininpanto@gmail.com` | **Verified and approved** | Yes (footer & inquiry fallback) | Explicitly approved |
 | Instagram | `@actor_ninin` | **Verified and approved** | Yes (footer & JSON-LD `sameAs`) | Explicitly approved |
-| Instagram | `@life_and_mirror` | **NOT approved** | **No — removed** | Removed from Stage 2 footer, JSON-LD `sameAs`, and `worlds-registry.json` |
-| Languages | Malayalam (`മലയാളം`) & English | **Verified and approved** | Yes | Confirmed (no longer provisional) |
-| Languages | Hindi, Tamil, French | **Awaiting confirmation** | **No — withheld** | Present in legacy `acting-direction.html`; excluded from About copy until confirmed |
-| Professional Roles | Actor, Director | **Verified and approved** | Yes (`#ledger` Snapshot) | Explicitly approved |
-| Creative Identities | Writer, Entrepreneur | **Verified and approved** | Yes (`#ledger` Snapshot) | Explicitly approved |
-| Roles | Filmmaker, Acting Coach | **Awaiting confirmation** | **No — withheld** | Require separate explicit approval |
-| Roots / Location | Kannur (hometown) → Kollam, Kerala, India | **Awaiting confirmation** | **No — withheld** | Listed in legacy acting page |
-| Education | Hotel management background | **Awaiting confirmation** | **No — withheld** | Listed in legacy acting page |
-| Origin Story / Setback | School stage drama/mime, college short-film footage loss, return to cinema | **Awaiting confirmation** | **No — withheld** | Zero invented quotes or dates |
-| Credit: *Pavitram* | Malayalam TV serial — Police Officer | **Awaiting confirmation** | **No — withheld** | Listed in legacy acting page |
-| Credit: Kerala Gov. Election Ad | Lead actor, directed by Binto Stephen | **Awaiting confirmation** | **No — withheld** | Listed in legacy acting page |
-| Gowri Lakshmi Studios | *Typing* (Dir.), *Door* (Asst. Dir.) | **Awaiting confirmation** | **No — withheld** | Listed in legacy acting page |
-| Project: *Thoofan* | Short film (Story / Script / Dir.) | **Future ambition / in development** | Yes (labeled *In Development*) | Shown inside Horizon / Currently Building |
-| Book: *This Is Life* | Book referenced in `life-mirror.html` | **Future ambition / in development** | Yes (labeled *In Development*) | Never presented as published |
+| Instagram | `@life_and_mirror` | **NOT approved** | **No — removed** | Removed from homepage footer, JSON-LD `sameAs`, `worlds-registry.json`, and `pages/acting-direction.html`. Still present inside unrefactored Stage 3 `pages/life-mirror.html:402-406` (flagged for Stage 3 decision). |
+| Languages | Malayalam, English, Hindi, Tamil, Kannada, French, Bengali | **Verified and approved** | Yes (`#ledger` Snapshot & `acting-direction.html`) | Confirmed as clean labels; no proficiency levels claimed |
+| Professional Roles | Entrepreneur, Business Consultant, Life Coach | **Verified and approved** | Yes (`#ledger` Snapshot) | Explicitly confirmed and approved |
+| Creative Identities | Actor, Director, Influencer, Content Creator | **Verified and approved** | Yes (`#ledger` Snapshot) | Explicitly confirmed and approved |
+| Roles | Filmmaker, Acting Coach | **Awaiting confirmation** | **No — withheld from About** | Not added as formal titles on `index.html`; legacy `acting-direction.html` still uses coaching section wording for existing reel embeds pending separate review |
+| Roots / Location | Kannur (hometown) → Kollam, Kerala, India | **Awaiting confirmation** | **No — withheld from About** | Pre-existing in legacy `acting-direction.html` (commit `84b9de3`) and `casting-profile.html`; flagged for confirmation |
+| Education | Hotel management studies | **Verified in personal chapters** | Yes (Chapter 02) | Approved personal story text |
+| Origin Story / Setback | School stage drama/mime, college short-film footage loss, return via supporting artist role | **Verified in personal chapters** | Yes (Chapters 01–05 & `acting-direction.html`) | Updated on `acting-direction.html` to remove unsupported claims about other people's motives/intentions; zero invented dates |
+| Credit: *Pavitram* | Malayalam TV serial — Police Officer | **Awaiting confirmation** | **No — withheld from About** | Pre-existing in legacy `acting-direction.html` (commit `84b9de3`); not modified |
+| Credit: Kerala Gov. Election Ad | Lead actor, directed by Binto Stephen | **Awaiting confirmation** | **No — withheld from About** | Pre-existing in legacy `acting-direction.html` (commit `84b9de3`); not modified |
+| Gowri Lakshmi Studios | *Typing* (Dir.), *Door* (Asst. Dir.) | **Awaiting confirmation** | **No — withheld from About** | Pre-existing in legacy `acting-direction.html` (commit `84b9de3`); not modified |
+| Project: *Thoofan* | Short film (Story / Script / Dir.) | **Future ambition / in development** | Yes (Worlds Gateway / `acting-direction.html`) | Labeled as in development |
+| Book: *This Is Life* | Book referenced in `life-mirror.html` | **Future ambition / in development** | Yes (Writer gateway description) | Never presented as published |
 | World: *Writer — The Grand Library* | Interactive library, reader & audiobook world | **Future ambition / in development** | Yes (labeled *In Development*) | Scheduled for Stage 4 |
 | World: *Coffee & Frames* | Creative community & upcoming production company | **Future ambition / in development** | Yes (labeled *In Development*) | Zero invented productions, members, or clients |
 | World: *Mission 333* | Purpose & collective impact world | **Future ambition / in development** | Yes (Portal Preview only) | Scheduled for Stage 6 |
-| Qualifications / Awards | Degrees, licenses, client lists, awards | **Awaiting confirmation** | **No — withheld** | Zero invented credentials or awards |
+| Qualifications / Awards | Degrees, licenses, client lists, awards | **Awaiting confirmation** | **No — withheld** | Zero invented credentials or awards; removed unverified "prizes" mention from `acting-direction.html` story |
 | Chapter Dates / Years | Specific calendar years | **Awaiting confirmation** | **No — withheld** | Chapters use sequence numbers (`01–05`), not guessed years |
 
 ---
