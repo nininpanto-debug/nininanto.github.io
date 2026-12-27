@@ -148,11 +148,21 @@ export class UniverseRouter {
       return;
     }
 
-    // Legacy live pages without the Universe Shell yet get a clean veil + full page load.
+    // Legacy live pages get a smooth audio fade-out + session handoff + clean veil.
+    // Leaving a legacy page also does a full navigation so headers/footers never duplicate.
     // On Android Chrome bfcache Back, the pageshow handler immediately resets the veil.
-    if (meta.legacyPage) {
+    const currentMeta = this.resolveMetaByPath(this.currentPath);
+    if (meta.legacyPage || (currentMeta && currentMeta.legacyPage)) {
       this.isNavigating = true;
-      await this.transitions.enter(meta);
+      try {
+        sessionStorage.setItem('uv_audio_handoff', meta.id);
+      } catch {
+        // Ignore storage restrictions
+      }
+      const audioFade = this.audioEngine?.fadeOutForNavigation
+        ? this.audioEngine.fadeOutForNavigation(420)
+        : Promise.resolve();
+      await Promise.all([this.transitions.enter(meta), audioFade]);
       window.location.href = url.href;
       return;
     }

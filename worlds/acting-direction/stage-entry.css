@@ -1,0 +1,377 @@
+/* Acting & Direction — Studio Doorway Entry & Looping Video Backdrop
+ * GPU-composited transforms/opacity only; respects prefers-reduced-motion.
+ */
+
+/* ---------- Soundstage Hero Background Layer ---------- */
+.ad-stage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #080808;
+  pointer-events: none;
+}
+
+.ad-stage-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  opacity: 0.92;
+  transition: opacity 0.8s ease;
+}
+
+.ad-stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  filter: saturate(0.72) contrast(1.06) brightness(0.72);
+  transition: opacity 1.1s ease;
+  will-change: opacity;
+}
+
+.ad-stage-video.is-ready {
+  opacity: 0.68;
+}
+
+/* Override legacy flat hero image when the dedicated soundstage layer is active */
+.hero.has-stage-bg .hero-background {
+  display: none;
+}
+
+.hero.has-stage-bg .hero-overlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.92) 0%,
+      rgba(8, 8, 8, 0.68) 46%,
+      rgba(8, 8, 8, 0.34) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.72) 0%,
+      rgba(8, 8, 8, 0.08) 38%,
+      rgba(8, 8, 8, 0.88) 100%
+    );
+}
+
+/* ---------- Replay Entrance Pill ---------- */
+.ad-replay-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 180, 106, 0.38);
+  background: rgba(12, 10, 8, 0.72);
+  color: #e8cfa0;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ad-replay-btn:hover,
+.ad-replay-btn:focus-visible {
+  background: rgba(214, 180, 106, 0.16);
+  border-color: rgba(241, 215, 155, 0.72);
+  color: #f8e9c4;
+  outline: none;
+}
+
+.ad-replay-hero {
+  display: none;
+  margin-bottom: 18px;
+  min-height: 40px;
+}
+
+/* ---------- Fullscreen Studio Doorway Opening Overlay ---------- */
+.ad-doorway {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(8, 8, 8, 0.96);
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.65s ease, background 0.75s ease;
+}
+
+.ad-doorway.is-hidden {
+  display: none !important;
+}
+
+.ad-doorway.is-open {
+  background: rgba(8, 8, 8, 0);
+}
+
+.ad-doorway.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Volumetric warm amber beam spilling from the parting doors */
+.ad-door-beam {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 36% 74% at 50% 50%,
+      rgba(232, 190, 110, 0.34) 0%,
+      rgba(154, 112, 48, 0.16) 40%,
+      rgba(8, 8, 8, 0.88) 78%
+    );
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  pointer-events: none;
+}
+
+.ad-doorway.is-opening .ad-door-beam {
+  opacity: 1;
+}
+
+.ad-doorway.is-open .ad-door-beam {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+/* Individual matte-obsidian & antique-gold double door leaves */
+.ad-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 50%, rgba(30, 26, 20, 0.96), rgba(9, 8, 7, 0.99));
+  border-top: 2px solid rgba(200, 164, 93, 0.35);
+  border-bottom: 2px solid rgba(200, 164, 93, 0.35);
+  transform: translate3d(0, 0, 0);
+  transition: transform 1.45s cubic-bezier(0.22, 0.82, 0.22, 1);
+  will-change: transform;
+  overflow: hidden;
+}
+
+.ad-door::before {
+  content: "";
+  position: absolute;
+  inset: 7% 9%;
+  border: 1px solid rgba(200, 164, 93, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), inset 0 0 42px rgba(0, 0, 0, 0.7);
+}
+
+.ad-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(200, 164, 93, 0.12),
+    rgba(232, 198, 128, 0.72),
+    rgba(200, 164, 93, 0.12)
+  );
+  box-shadow: 0 0 24px rgba(224, 184, 102, 0.42);
+}
+
+.ad-door-left {
+  left: 0;
+  border-right: 1px solid rgba(200, 164, 93, 0.45);
+  box-shadow: 18px 0 60px rgba(0, 0, 0, 0.85);
+}
+.ad-door-left::after {
+  right: 0;
+}
+
+.ad-door-right {
+  right: 0;
+  border-left: 1px solid rgba(200, 164, 93, 0.45);
+  box-shadow: -18px 0 60px rgba(0, 0, 0, 0.85);
+}
+.ad-door-right::after {
+  left: 0;
+}
+
+.ad-doorway.is-opening .ad-door-left,
+.ad-doorway.is-open .ad-door-left {
+  transform: translate3d(-102%, 0, 0);
+}
+
+.ad-doorway.is-opening .ad-door-right,
+.ad-doorway.is-open .ad-door-right {
+  transform: translate3d(102%, 0, 0);
+}
+
+/* Center Title Revealed Inside the Parting Seam */
+.ad-door-copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 24px;
+  max-width: 760px;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.65s ease 0.18s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  pointer-events: none;
+}
+
+.ad-doorway.is-opening .ad-door-copy {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ad-doorway.is-open .ad-door-copy {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ad-door-eyebrow {
+  margin: 0 0 12px;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e4c886;
+}
+
+.ad-door-title {
+  margin: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-size: clamp(28px, 6vw, 58px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.08;
+  color: #f6f0e4;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+}
+
+.ad-door-rule {
+  display: block;
+  width: min(160px, 42vw);
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, #d6b46a, transparent);
+}
+
+/* Skip Intro Control (always visible immediately, >=44px target) */
+.ad-door-skip {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 5;
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 180, 106, 0.48);
+  background: rgba(10, 9, 8, 0.78);
+  color: #f1d79b;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ad-door-skip:hover,
+.ad-door-skip:focus-visible {
+  background: rgba(214, 180, 106, 0.2);
+  border-color: #f1d79b;
+  outline: none;
+}
+
+/* Hairline progress bar across top edge */
+.ad-door-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 4;
+}
+
+.ad-door-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9f7932, #f1d79b);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 2.4s linear;
+}
+
+.ad-doorway.is-opening .ad-door-progress span {
+  transform: scaleX(1);
+}
+
+/* Mobile Layout Tuning */
+@media (max-width: 760px) {
+  .ad-stage-poster {
+    object-position: center 22%;
+  }
+
+  .hero.has-stage-bg .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 8, 8, 0.65) 0%,
+        rgba(8, 8, 8, 0.24) 36%,
+        rgba(8, 8, 8, 0.86) 70%,
+        rgba(8, 8, 8, 0.96) 100%
+      );
+  }
+
+  .hero.has-stage-bg .hero-content {
+    padding-top: clamp(220px, 44svh, 360px);
+    padding-bottom: 92px;
+  }
+
+  .ad-replay-header {
+    display: none;
+  }
+
+  .ad-replay-hero {
+    display: inline-flex;
+  }
+
+  .ad-door::before {
+    inset: 6% 12%;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ad-door,
+  .ad-door-beam,
+  .ad-door-copy,
+  .ad-door-progress span,
+  .ad-stage-video,
+  .ad-stage-poster {
+    transition-duration: 0.2s !important;
+    animation: none !important;
+  }
+
+  .ad-door {
+    display: none;
+  }
+}

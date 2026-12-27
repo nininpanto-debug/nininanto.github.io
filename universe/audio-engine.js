@@ -375,7 +375,7 @@ export class UniverseAudioEngine {
     const audioEl = new Audio(profile.trackUrl);
     audioEl.loop = true;
     audioEl.crossOrigin = 'anonymous';
-    audioEl.preload = 'auto';
+    audioEl.preload = 'none';
 
     const source = this.ctx.createMediaElementSource(audioEl);
     const deckGain = this.ctx.createGain();
@@ -387,7 +387,7 @@ export class UniverseAudioEngine {
     audioEl
       .play()
       .then(() => {
-        this.#fadeGain(deckGain, profile.defaultGain, fadeSeconds);
+        this.#fadeGain(deckGain, Math.min(0.92, profile.defaultGain * 1.45), fadeSeconds);
       })
       .catch(() => {
         // Fallback to procedural soundscape if external track fails
@@ -395,6 +395,58 @@ export class UniverseAudioEngine {
       });
 
     return { type: 'track', gain: deckGain, audioEl };
+  }
+
+  /** Smoothly fade out audio before a multi-page navigation so transitions never click or overlap. */
+  fadeOutForNavigation(durationMs = 420) {
+    if (!this.masterGain || !this.ctx || !this.unlocked || this.muted) {
+      return Promise.resolve();
+    }
+    const seconds = Math.max(0.08, durationMs / 1000);
+    this.#fadeGain(this.masterGain, 0, seconds);
+    return new Promise((resolve) => window.setTimeout(resolve, durationMs));
+  }
+
+  /** Soft, refined one-shot soundstage doorway swell (strictly honors unlocked & muted state). */
+  playDoorwaySwell() {
+    if (!this.ctx || !this.unlocked || this.muted || this.ctx.state !== 'running') return;
+    try {
+      const now = this.ctx.currentTime;
+      const dur = 1.45;
+      const noise = this.#createNoiseSource(920, 0.16);
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.55);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      if (noise) {
+        noise.filter.frequency.setValueAtTime(320, now);
+        noise.filter.frequency.exponentialRampToValueAtTime(1600, now + 0.65);
+        noise.filter.frequency.exponentialRampToValueAtTime(280, now + dur);
+        noise.source.connect(noise.filter);
+        noise.filter.connect(noise.gain);
+        noise.gain.connect(gain);
+        noise.source.start(now);
+        noise.source.stop(now + dur + 0.05);
+      }
+
+      const tone = this.ctx.createOscillator();
+      const toneGain = this.ctx.createGain();
+      tone.type = 'triangle';
+      tone.frequency.setValueAtTime(146.83, now);
+      tone.frequency.exponentialRampToValueAtTime(220.0, now + dur);
+      toneGain.gain.setValueAtTime(0.0001, now);
+      toneGain.gain.exponentialRampToValueAtTime(0.11, now + 0.45);
+      toneGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      tone.connect(toneGain);
+      toneGain.connect(gain);
+      tone.start(now);
+      tone.stop(now + dur + 0.05);
+
+      gain.connect(this.ambientBus || this.masterGain);
+    } catch {
+      // Ignore Web Audio scheduling errors
+    }
   }
 
   #createNoiseSource(filterHz, level) {

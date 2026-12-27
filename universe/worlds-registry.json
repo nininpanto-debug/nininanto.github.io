@@ -167,7 +167,7 @@
       "style": "css/acting-direction.css",
       "status": "live",
       "legacyPage": true,
-      "transition": "curtain",
+      "transition": "doorway",
       "palette": {
         "bg": "#080808",
         "accent": "#c8a45d",
@@ -183,10 +183,16 @@
       "artworkRatio": "3/2",
       "audio": {
         "preset": "cinema",
-        "label": "Theater Atmosphere",
+        "label": "Soundstage Atmosphere",
         "defaultGain": 0.44,
         "trackUrl": null,
         "supportsNarration": false
+      },
+      "video": {
+        "desktopUrl": null,
+        "mobileUrl": null,
+        "desktopPoster": "assets/optimized/acting/acting-stage-desktop-poster.webp",
+        "mobilePoster": "assets/optimized/acting/acting-stage-mobile-poster.webp"
       },
       "features": {
         "castingEntry": true
