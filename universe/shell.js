@@ -259,8 +259,8 @@ function buildPortalPreviewSheet(registry, audioEngine, inquiryModal) {
             <button type="button" class="uv-btn" data-portal-action="close" aria-label="Close portal preview">✕</button>
           </div>
           <div aria-hidden="true" style="width:44px;height:1px;background:rgba(214,180,106,0.55);"></div>
-          <p class="uv-portal-tagline">${escapeHtml(world.tagline || '')}</p>
-          <p class="uv-portal-summary" style="color:#d6cfc2;">${escapeHtml(world.previewSummary || world.cardDescription || 'This world is currently being crafted as an independent experience.')}</p>
+          ${world.tagline ? `<p class="uv-portal-tagline">${escapeHtml(world.tagline)}</p>` : ''}
+          <p class="uv-portal-summary" style="color:#d6cfc2;">${escapeHtml(world.cardDescription || world.previewSummary || 'This world is currently being crafted as an independent experience.')}</p>
           ${wingsHtml}
           <div class="uv-portal-actions" style="padding-top:12px;border-top:1px solid rgba(214,180,106,0.16);">
             <button type="button" class="uv-btn uv-btn-primary" id="uv-portal-sound-btn">♪ Preview Atmosphere</button>
